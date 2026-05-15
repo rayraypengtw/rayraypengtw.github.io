@@ -1,0 +1,58 @@
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&family=Inter:wght@100..900&family=Noto+Sans+TC:wght@100..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&family=Silkscreen:wght@400;700&family=Nothing+You+Could+Do&family=Kalam:wght@300;400;700&display=block');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", "Noto Sans TC", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Anton", "Noto Sans TC", sans-serif;
+  --font-serif: "Cormorant Garamond", "Noto Sans TC", serif;
+  --font-mono: "Space Mono", "Noto Sans TC", ui-monospace, SFMono-Regular, monospace;
+  --font-courier: "Courier Prime", "Noto Sans TC", monospace;
+  --font-pixel: "Silkscreen", "Noto Sans TC", cursive;
+  --font-noto: "Noto Sans TC", sans-serif;
+  --font-handwritten: "Nothing You Could Do", "Noto Sans TC", cursive;
+  --font-script: "Kalam", "Noto Sans TC", cursive;
+}
+
+:root {
+  --selection-bg: #E97040;
+  --ink: #395C84;
+  --paper: #FFFFFF;
+  --accent: #E97040;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--ink);
+  color: var(--paper);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: var(--selection-bg);
+  color: black;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.text-outline {
+  -webkit-text-stroke: 1px rgba(0, 0, 0, 0.2);
+  color: transparent;
+}
+
+.cursor-bold {
+  cursor: url('data:image/svg+xml;utf8,<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10" stroke="black" stroke-width="2"/></svg>') 12 12, auto;
+}
+
+.vertical-text {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+}

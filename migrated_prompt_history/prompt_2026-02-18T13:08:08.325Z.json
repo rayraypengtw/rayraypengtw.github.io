@@ -1,0 +1,739 @@
+[
+  {
+    "id": 27,
+    "author": "user",
+    "payload": {
+      "type": "text",
+      "text": "作品info的year那些怎麼改～",
+      "files": [],
+      "fileUploads": [],
+      "cssBlocks": [],
+      "cMarkNode": {}
+    },
+    "createdTimestamp": {
+      "seconds": 1771412100,
+      "nanos": 298000000
+    }
+  },
+  {
+    "id": 28,
+    "author": "model",
+    "payload": {
+      "type": "thinking",
+      "text": "**Analyzing Data Sources**\n\nI'm currently focused on how to make the \"year\" and related details editable within the gallery item info. I've pinpointed that the data originates in `constants.ts` and is rendered through `components/Gallery.tsx`. The relevant type definitions are in `types.ts`, which might need adjustment too. The next step is evaluating how to make these values dynamic.\n\n\n",
+      "cMarkNode": {}
+    },
+    "createdTimestamp": {
+      "seconds": 1771412100,
+      "nanos": 298000000
+    },
+    "doneTimestamp": {
+      "seconds": 1771412107,
+      "nanos": 755000000
+    }
+  },
+  {
+    "id": 29,
+    "author": "model",
+    "payload": {
+      "type": "text",
+      "text": "要在作品詳情中更改年份（Year）、格式（Format）等資訊，你主要需要修改兩個地方：\n\n1.  **`constants.ts`**: 這裡是儲存「資料」的地方。你可以在每個作品物件中新增或修改屬性。\n2.  **`components/Gallery.tsx`**: 這裡是負責「顯示」的地方。確保它有正確讀取並呈現你新增的資料。\n\n以下是具體的修改建議：\n\n### 1. 修改 `constants.ts` (更新作品資料)\n確保每個作品物件都包含了你想要的資訊。目前的 `types.ts` 已經支援 `year` 和 `format`。\n\n```typescript\n// constants.ts 範例\n\nexport const GALLERY_URBAN_DATA: GalleryItem[] = [\n  { \n    id: 'u1', \n    url: '...', \n    title: '聲體共鳴 Resonant Bodies', \n    category: 'Project',\n    year: '2024',              // <--- 在這裡修改年份\n    format: 'Mixed Media',     // <--- 在這裡修改格式\n    description: \"...\", \n    // ... 其他屬性\n  },\n  // ... 其他作品\n];\n```\n\n### 2. 修改 `components/Gallery.tsx` (優化顯示邏輯)\n為了讓顯示更靈活，我們可以讓詳情面板（Modal）自動對應這些欄位，並確保如果資料缺失時有良好的預設值或隱藏機制。\n\n",
+      "cMarkNode": {}
+    },
+    "createdTimestamp": {
+      "seconds": 1771412107,
+      "nanos": 755000000
+    },
+    "doneTimestamp": {
+      "seconds": 1771412107,
+      "nanos": 910000000
+    }
+  },
+  {
+    "id": 30,
+    "author": "model",
+    "payload": {
+      "type": "generationTable",
+      "entries": [
+        {
+          "path": "constants.ts",
+          "generationType": 1,
+          "isDone": true,
+          "description": "為所有作品補齊 year 與 format 欄位，方便示範修改方式。",
+          "diffs": [
+            {
+              "target": "",
+              "replacement": "\nimport { ExperienceItem, GalleryItem, SectionId } from './types';\n\n/**\n * ==========================================\n * 1. 品牌與基礎資訊 (Identity & Logo)\n * ==========================================\n */\nexport const ARTIST_NAME = \"RAYRAY PENG\"; \nexport const APP_NAME = \"Rayray Peng\"; \nexport const APP_TITLE = \"Rayray Peng Portfolio\";\n\n/**\n * ==========================================\n * 2. 首頁文案 (Hero Section Content)\n * ==========================================\n */\nexport const HERO_CONTENT = {\n  badge: \"2026 PORTFOLIO\",\n  location: \"TAIPEI / WORLDWIDE\",\n  mainTitleTop: \"VISUAL\",\n  mainTitleBottom: \"CREATOR\",\n  descriptionTitle: \"RAYRAY PENG\",\n  descriptionBody: `影像創作者｜跨域視覺實踐\\nVisual Creator | Interdisciplinary Practice\\n\\n以攝影為核心，延伸至空間、敘事與感知系統的探索。\\nCentered on photography, extending into spatial and perceptual systems.` \n};\n\n/**\n * ==========================================\n * 3. 關於我文案 (About Section Content)\n * ==========================================\n */\nexport const ABOUT_CONTENT = {\n  badge: \"// ABOUT_ME\",\n  mainQuote: \"I don’t only create images.\",\n  subQuote: \"I build ideas into projects.\",\n  paragraphEn: \"Through interdisciplinary exploration, I expand my perspective in tech-art practices, contributing from concept development to execution.With both aesthetic sensitivity and hands-on ability, I bridge vision and production within collaborative teams.\",\n  paragraphZh: \"透過跨領域的學習與觀察，我拓展科技藝術的視野，從概念發想到實際執行，參與專案的生成過程。同時具備美感與實作能力，使我能在團隊中有效轉譯想法，推動創意落地。\",\n  stats: [\n    { label: \"Freelance Photographer\", value: \"03\", suffix: \"+\" },\n    { label: \"Years Work Experience\", value: \"02\", suffix: \"+\" }\n  ],\n  establishedYear: \"EST. 2016\"\n};\n\n/**\n * ==========================================\n * 4. Urban 作品集設定 (Gallery Urban)\n * ==========================================\n */\nexport const URBAN_SECTION_CONFIG = {\n  title: \"Projects & Experiments\",\n  subtitle: \"Series_001\",\n  themeColor: \"#E97040\" \n};\n\nexport const GALLERY_URBAN_DATA: GalleryItem[] = [\n  { \n    id: 'u1', \n    url: 'https://images.unsplash.com/photo-1514565131-fce0801e5785?auto=format&fit=crop&q=80', \n    title: '聲體共鳴 Resonant Bodies', \n    category: 'Project',\n    year: '2024',\n    format: 'Mixed Media / Installation',\n    description: \"作品源自對於人群與社交的焦慮感。期望透過自製樂器的方式，與世界進行深度對話，探索聲音與肉體之間的共振邊界。\", \n    additionalImages: [\n      'https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&q=80',\n      'https://images.unsplash.com/photo-1449824913935-59a10b8d2000?auto=format&fit=crop&q=80'\n    ]\n  },\n  { \n    id: 'u2', \n    url: 'https://images.unsplash.com/photo-1444723121867-7a241cacace9?auto=format&fit=crop&q=80', \n    title: 'Concrete Jungle', \n    category: 'Architecture',\n    year: '2023',\n    format: '35mm B&W Film',\n    description: \"這是一段關於城市建築的描述。探討建築線條與天空的幾何關係。在剛硬的混凝土結構中，尋找光影交織出的柔和瞬間。\", \n    additionalImages: [\n      'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&q=80'\n    ]\n  },\n  { \n    id: 'u3', \n    url: 'https://images.unsplash.com/photo-1493238792040-e7141f4f7814?auto=format&fit=crop&q=80', \n    title: 'Ghost Traffic', \n    category: 'Street',\n    year: '2022',\n    format: 'Digital / Long Exposure',\n    description: \"快門下的時間流動。車輛化為光流，象徵著現代人在城市中快速移動卻不留痕跡的生存狀態。\", \n    additionalImages: [\n      'https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&q=80'\n    ]\n  }\n];\n\n/**\n * ==========================================\n * 5. Portrait 作品集設定\n * ==========================================\n */\nexport const PORTRAIT_SECTION_CONFIG = {\n  title: \"PORTRAIT\",\n  subtitle: \"Series_002\",\n  themeColor: \"#A9BD70\" \n};\n\nexport const GALLERY_PORTRAIT_DATA: GalleryItem[] = [\n  { \n    id: 'p1', \n    url: 'https://picsum.photos/800/1200?random=5', \n    title: 'The Gaze', \n    category: 'Studio', \n    year: '2024',\n    format: 'Medium Format Digital',\n    description: \"肖像攝影的核心在於靈魂的對視。透過特寫捕捉被攝者最真實的情感流露。\" \n  },\n  { \n    id: 'p2', \n    url: 'https://picsum.photos/800/1200?random=6', \n    title: 'Chiaroscuro', \n    category: 'Light', \n    year: '2023',\n    format: 'Artificial Lighting',\n    description: \"古典光影的現代演繹。利用強烈明暗對比營造出戲劇性的空間感。\" \n  },\n];\n\n/**\n * ==========================================\n * 6. 導覽列設定 (Navigation)\n * ==========================================\n */\nexport const SECTIONS = [\n  { id: SectionId.HERO, label: 'HOME' },\n  { id: SectionId.ABOUT, label: 'ABOUT' },\n  { id: SectionId.GALLERY_1, label: 'PROJECTS' },\n  { id: SectionId.GALLERY_2, label: 'PORTRAIT' },\n  { id: SectionId.CV, label: 'RESUME' },\n  { id: SectionId.CONTACT, label: 'CONTACT' },\n];\n\nexport const THEME_COLORS = {\n  primary: \"#E97040\",\n  secondary: \"#A9BD70\",\n  background: \"#FFFFFF\", \n  text: \"#050505\"\n};\n\nexport const EXPERIENCE_DATA: ExperienceItem[] = [\n  {\n    id: '1',\n    year: '2023 - Present',\n    title: 'Senior Freelance Photographer',\n    company: 'Self-Employed / 自由接案',\n    description: 'Specializing in commercial portraits and brand visual storytelling.',\n  },\n  {\n    id: '2',\n    year: '2020 - 2023',\n    title: 'Visual Director',\n    company: 'LightYear Studio / 工作室',\n    description: 'Led a 5-person video team for large-scale ad projects.',\n  },\n  {\n    id: '3',\n    year: '2018 - 2020',\n    title: 'Photojournalist',\n    company: 'Urban Life Magazine / 城市生活雜誌',\n    description: 'Covered urban culture and interviews.',\n  },\n  {\n    id: '4',\n    year: '2016',\n    title: 'BFA in Visual Communication',\n    company: 'National Taiwan University of Arts / 台灣藝術大學',\n    description: 'Major in Photography and Motion Graphics.',\n  },\n];\n\nexport const CONTACT_INFO = {\n  email: \"hello@rayraypeng.studio\",\n  instagram: \"@rayray.vision\",\n  location: \"Taipei, Taiwan\",\n  phone: \"+886 912 345 678\"\n};\n"
+            }
+          ]
+        },
+        {
+          "path": "components/Gallery.tsx",
+          "generationType": 1,
+          "isDone": true,
+          "description": "更新詳情面板（Modal）的資訊列表，使其動態讀取 year 與 format，並移除固定的預設值。",
+          "diffs": [
+            {
+              "target": "",
+              "replacement": "\nimport React, { useRef, useState, useEffect } from 'react';\nimport { GalleryItem } from '../types';\nimport { ArrowRight, X, Maximize2 } from 'lucide-react';\n\ninterface GalleryProps {\n  title: string;\n  items: GalleryItem[];\n  themeColor?: string;\n}\n\nexport const Gallery: React.FC<GalleryProps> = ({ title, items, themeColor = \"#CCFF00\" }) => {\n  const scrollContainerRef = useRef<HTMLDivElement>(null);\n  const [selectedItem, setSelectedItem] = useState<GalleryItem | null>(null);\n  const [activeScrollIndex, setActiveScrollIndex] = useState(0);\n\n  const handleScroll = () => {\n    if (scrollContainerRef.current) {\n      const scrollLeft = scrollContainerRef.current.scrollLeft;\n      const approximateItemWidth = window.innerWidth * 0.85; \n      const index = Math.round(scrollLeft / approximateItemWidth);\n      const clampedIndex = Math.max(0, Math.min(index, items.length - 1));\n      \n      if (clampedIndex !== activeScrollIndex) {\n        setActiveScrollIndex(clampedIndex);\n      }\n    }\n  };\n\n  useEffect(() => {\n    const container = scrollContainerRef.current;\n    if (container) {\n      container.addEventListener('scroll', handleScroll);\n      return () => container.removeEventListener('scroll', handleScroll);\n    }\n  }, [activeScrollIndex]);\n\n  const scrollRight = () => {\n    if (scrollContainerRef.current) {\n      scrollContainerRef.current.scrollBy({ left: 400, behavior: 'smooth' });\n    }\n  };\n\n  return (\n    <div className=\"h-full w-full bg-white flex flex-col justify-start relative border-t border-black pt-28 md:pt-36 overflow-hidden\">\n      \n      {/* 網格背景 */}\n      <div className=\"absolute inset-0 opacity-10 pointer-events-none\" \n           style={{ backgroundImage: 'linear-gradient(#000 1px, transparent 1px), linear-gradient(90deg, #000 1px, transparent 1px)', backgroundSize: '40px 40px' }}>\n      </div>\n\n      <div className=\"px-8 md:px-24 mb-2 flex justify-between items-end relative z-10 shrink-0\">\n        <div>\n          <h2 className=\"text-5xl md:text-[6.5vw] font-black text-black tracking-tighter uppercase leading-[0.8]\">\n            {title}\n          </h2>\n        </div>\n        <button \n          onClick={scrollRight}\n          className=\"hidden lg:flex items-center gap-3 font-mono text-xs font-bold text-black hover:text-white hover:bg-black transition-all border-2 border-black px-8 py-4 rounded-full mb-1\"\n        >\n          SCROLL_VIEW <ArrowRight size={16} />\n        </button>\n      </div>\n\n      <div \n        ref={scrollContainerRef}\n        className=\"w-full overflow-x-auto overflow-y-visible snap-x snap-mandatory flex items-start px-8 md:px-24 gap-4 md:gap-8 no-scrollbar relative z-10 py-12 md:py-20\"\n      >\n        {items.map((item, index) => (\n          <div \n            key={item.id} \n            onClick={() => setSelectedItem(item)}\n            className=\"snap-center shrink-0 w-[85vw] md:w-[480px] h-[40vh] md:h-[45vh] group relative cursor-pointer p-6\" \n          >\n            {/* 作品卡片容器 */}\n            <div \n              className=\"w-full h-full overflow-hidden bg-gray-100 border-2 border-black rounded-2xl shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] group-hover:shadow-[14px_14px_0px_0px_rgba(0,0,0,0.08)] group-hover:translate-x-[-8px] group-hover:translate-y-[-8px] transition-all duration-500 relative isolate transform-gpu will-change-transform\"\n              style={{ \n                WebkitMaskImage: '-webkit-radial-gradient(white, black)',\n                backfaceVisibility: 'hidden',\n                WebkitBackfaceVisibility: 'hidden'\n              }}\n            >\n               <img \n                src={item.url} \n                alt={item.title} \n                className=\"w-full h-full object-cover filter grayscale group-hover:grayscale-0 transition-all duration-700 group-hover:scale-110 rounded-2xl\"\n              />\n              \n              {/* 懸停遮罩 */}\n              <div className=\"absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-black/5 backdrop-blur-[1.5px] rounded-2xl z-10\">\n                 <div className=\"bg-white border-2 border-black p-4 rounded-full transform scale-0 group-hover:scale-100 transition-transform duration-500 shadow-xl\">\n                    <Maximize2 size={24} className=\"text-black\" />\n                 </div>\n              </div>\n\n              {/* 作品序號 */}\n              <div className=\"absolute bottom-4 right-6 pointer-events-none overflow-hidden h-24 flex items-end z-20 transform-gpu\">\n                 <span \n                   className=\"font-mono text-[90px] font-black text-transparent leading-none opacity-0 group-hover:opacity-60 translate-y-full group-hover:translate-y-0 transition-all duration-700 ease-out antialiased\"\n                   style={{ \n                     WebkitTextStroke: '1px black',\n                     textShadow: '0 0 1px rgba(255,255,255,0.3)'\n                   }}\n                 >\n                   0{index + 1}\n                 </span>\n              </div>\n            </div>\n            \n            {/* 外部標籤內容 */}\n            <div className=\"absolute top-10 left-10 flex justify-between items-start z-30 pointer-events-none\">\n               <span className=\"font-mono text-[10px] text-black font-bold bg-white border border-black px-2.5 py-1 rounded-full shadow-sm\">{item.category}</span>\n            </div>\n\n            <div className=\"absolute bottom-12 left-10 bg-white border border-black p-4 rounded-xl opacity-0 group-hover:opacity-100 transition-all duration-500 translate-y-4 group-hover:translate-y-0 pointer-events-none shadow-xl z-30\">\n               <h3 className=\"text-lg font-bold text-black uppercase tracking-tight\">{item.title}</h3>\n            </div>\n          </div>\n        ))}\n        <div className=\"shrink-0 w-32 md:w-64\" />\n      </div>\n\n      <div className=\"flex md:hidden justify-center items-center gap-3 pb-8 h-8 shrink-0\">\n        {items.map((_, index) => (\n          <div \n            key={index}\n            className={`transition-all duration-300 rounded-full border border-black ${\n              activeScrollIndex === index ? 'w-3 h-3 bg-black' : 'w-2 h-2 bg-transparent opacity-40'\n            }`}\n          />\n        ))}\n      </div>\n\n      {selectedItem && (\n        <div className=\"fixed inset-0 z-[100] bg-white/95 backdrop-blur-xl flex flex-col animate-in fade-in zoom-in duration-300\">\n           <div className=\"flex justify-between items-start px-6 md:px-12 pt-36 md:pt-56 pb-8 border-b border-black/10 shrink-0\">\n              <div className=\"flex flex-col\">\n                <span className=\"font-mono text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-1\">Project Series</span>\n                <h2 className=\"text-3xl md:text-6xl font-bold text-black uppercase leading-none tracking-tighter\">{selectedItem.title}</h2>\n              </div>\n              <button \n                onClick={() => setSelectedItem(null)}\n                className=\"group flex items-center gap-4 mt-2\"\n              >\n                <span className=\"font-mono font-bold text-xs hidden md:block opacity-40 group-hover:opacity-100 transition-opacity\">CLOSE_VIEW</span>\n                <div className=\"bg-black text-white p-3 md:p-4 rounded-full group-hover:scale-110 transition-transform\">\n                  <X className=\"w-5 h-5 md:w-6 md:h-6\" />\n                </div>\n              </button>\n           </div>\n\n           <div className=\"flex-1 overflow-y-auto p-6 md:p-12 scrollable-content\">\n              <div className=\"max-w-7xl mx-auto\">\n                 <div className=\"w-full h-[40vh] md:h-[70vh] mb-12 rounded-3xl overflow-hidden border-2 border-black shadow-2xl\">\n                   <img src={selectedItem.url} alt={selectedItem.title} className=\"w-full h-full object-cover\" />\n                 </div>\n                 \n                 <div className=\"grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 pb-20\">\n                    <div className=\"p-8 bg-gray-50 rounded-3xl border border-black/5 h-fit sticky top-10\">\n                       <h3 className=\"font-mono font-bold text-lg mb-6 border-b border-black/10 pb-4\">INFO</h3>\n                       <p className=\"text-gray-900 font-bold mb-8 leading-relaxed text-lg\">\n                         {selectedItem.description || `Exploration of ${selectedItem.category.toLowerCase()} aesthetics.`}\n                       </p>\n                       <ul className=\"font-mono text-[10px] space-y-3 text-black font-bold uppercase\">\n                         <li className=\"flex justify-between border-b border-black/5 pb-2\">\n                           <span>CATEGORY</span> \n                           <span>{selectedItem.category}</span>\n                         </li>\n                         {selectedItem.year && (\n                           <li className=\"flex justify-between border-b border-black/5 pb-2\">\n                             <span>YEAR</span> \n                             <span>{selectedItem.year}</span>\n                           </li>\n                         )}\n                         {selectedItem.format && (\n                           <li className=\"flex justify-between border-b border-black/5 pb-2\">\n                             <span>FORMAT</span> \n                             <span>{selectedItem.format}</span>\n                           </li>\n                         )}\n                       </ul>\n                    </div>\n                    \n                    {selectedItem.additionalImages?.map((imgUrl, i) => (\n                      <div key={i} className=\"w-full aspect-[3/4] rounded-2xl overflow-hidden border border-black/10 hover:shadow-2xl transition-all duration-500\">\n                         <img src={imgUrl} alt={`Detail ${i}`} className=\"w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700\" />\n                      </div>\n                    ))}\n                 </div>\n              </div>\n           </div>\n        </div>\n      )}\n    </div>\n  );\n};\n"
+            }
+          ]
+        }
+      ]
+    },
+    "createdTimestamp": {
+      "seconds": 1771412110,
+      "nanos": 179000000
+    },
+    "doneTimestamp": {
+      "seconds": 1771412121,
+      "nanos": 809000000
+    }
+  },
+  {
+    "id": 32,
+    "author": "user",
+    "payload": {
+      "type": "text",
+      "text": "我有問題！作品打開view之後裡面除了主照片的其他照片可以都改為橫的4:3嗎？現在看照片大多是直的 謝謝妳！",
+      "files": [],
+      "fileUploads": [],
+      "cssBlocks": [],
+      "cMarkNode": {}
+    },
+    "createdTimestamp": {
+      "seconds": 1771412683,
+      "nanos": 765000000
+    }
+  },
+  {
+    "id": 33,
+    "author": "model",
+    "payload": {
+      "type": "thinking",
+      "text": "**Adjusting Image Aspect Ratio**\n\nI'm currently focused on the image gallery component (`components/Gallery.tsx`). My goal is to standardize the aspect ratio of additional images within the project detail view (Modal) to a consistent 4:3 horizontal format. This will involve modifying the component to ensure a more uniform visual presentation and avoid the current vertical or varied orientations.\n\n\n**Refining Image Ratio Update**\n\nI've determined I need to modify the gallery component's aspect ratio. My key change is within the modal's image display, specifically the loop iterating over `selectedItem.additionalImages`. Currently, the ratio is vertical (3:4), but it requires updating to a horizontal 4:3 format. I'll swap the `aspect-[3/4]` to `aspect-[4/3]`. I'm now also considering possible required style adjustments to maintain image quality. I confirmed the change targets additional images in the grid below the info box, not the main photo.\n\n\n**Implementing Aspect Ratio Change**\n\nI'm now implementing the 4:3 aspect ratio update directly within the `Gallery.tsx` component. The critical modification involves changing `aspect-[3/4]` to `aspect-[4/3]` in the code, which will affect the grid of images beneath the main photo. I verified the change. The user explicitly requested this change.\n\n\n",
+      "cMarkNode": {}
+    },
+    "createdTimestamp": {
+      "seconds": 1771412683,
+      "nanos": 765000000
+    },
+    "doneTimestamp": {
+      "seconds": 1771412697,
+      "nanos": 336000000
+    }
+  },
+  {
+    "id": 34,
+    "author": "model",
+    "payload": {
+      "type": "text",
+      "text": "沒問題！我已經為您調整了作品詳情頁面（View）中的配置。\n\n### 更新規格：\n1.  **調整比例**：將詳情頁面中「除了主照片以外」的所有附加照片容器比例從直式的 `3:4` 修改為橫式的 `4:3`。\n2.  **視覺優化**：保留了 `object-cover` 屬性，確保不同來源比例的照片都能完美填滿橫向容器而不變形。\n3.  **佈局維持**：在桌面端維持三欄網格佈局（一欄資訊、兩欄圖片），讓橫向照片有足夠的展現空間。\n\n以下是更新後的代碼：\n\n",
+      "cMarkNode": {}
+    },
+    "createdTimestamp": {
+      "seconds": 1771412697,
+      "nanos": 337000000
+    },
+    "doneTimestamp": {
+      "seconds": 1771412697,
+      "nanos": 514000000
+    }
+  },
+  {
+    "id": 35,
+    "author": "model",
+    "payload": {
+      "type": "generationTable",
+      "entries": [
+        {
+          "path": "components/Gallery.tsx",
+          "generationType": 1,
+          "isDone": true,
+          "description": "將作品詳情視窗中的附加圖片比例從直式 3:4 改為橫式 4:3。",
+          "diffs": [
+            {
+              "target": "",
+              "replacement": "\nimport React, { useRef, useState, useEffect } from 'react';\nimport { GalleryItem } from '../types';\nimport { ArrowRight, X, Maximize2 } from 'lucide-react';\n\ninterface GalleryProps {\n  title: string;\n  items: GalleryItem[];\n  themeColor?: string;\n}\n\nexport const Gallery: React.FC<GalleryProps> = ({ title, items, themeColor = \"#CCFF00\" }) => {\n  const scrollContainerRef = useRef<HTMLDivElement>(null);\n  const [selectedItem, setSelectedItem] = useState<GalleryItem | null>(null);\n  const [activeScrollIndex, setActiveScrollIndex] = useState(0);\n\n  const handleScroll = () => {\n    if (scrollContainerRef.current) {\n      const scrollLeft = scrollContainerRef.current.scrollLeft;\n      const approximateItemWidth = window.innerWidth * 0.85; \n      const index = Math.round(scrollLeft / approximateItemWidth);\n      const clampedIndex = Math.max(0, Math.min(index, items.length - 1));\n      \n      if (clampedIndex !== activeScrollIndex) {\n        setActiveScrollIndex(clampedIndex);\n      }\n    }\n  };\n\n  useEffect(() => {\n    const container = scrollContainerRef.current;\n    if (container) {\n      container.addEventListener('scroll', handleScroll);\n      return () => container.removeEventListener('scroll', handleScroll);\n    }\n  }, [activeScrollIndex]);\n\n  const scrollRight = () => {\n    if (scrollContainerRef.current) {\n      scrollContainerRef.current.scrollBy({ left: 400, behavior: 'smooth' });\n    }\n  };\n\n  return (\n    <div className=\"h-full w-full bg-white flex flex-col justify-start relative border-t border-black pt-28 md:pt-36 overflow-hidden\">\n      \n      {/* 網格背景 */}\n      <div className=\"absolute inset-0 opacity-10 pointer-events-none\" \n           style={{ backgroundImage: 'linear-gradient(#000 1px, transparent 1px), linear-gradient(90deg, #000 1px, transparent 1px)', backgroundSize: '40px 40px' }}>\n      </div>\n\n      <div className=\"px-8 md:px-24 mb-2 flex justify-between items-end relative z-10 shrink-0\">\n        <div>\n          <h2 className=\"text-5xl md:text-[6.5vw] font-black text-black tracking-tighter uppercase leading-[0.8]\">\n            {title}\n          </h2>\n        </div>\n        <button \n          onClick={scrollRight}\n          className=\"hidden lg:flex items-center gap-3 font-mono text-xs font-bold text-black hover:text-white hover:bg-black transition-all border-2 border-black px-8 py-4 rounded-full mb-1\"\n        >\n          SCROLL_VIEW <ArrowRight size={16} />\n        </button>\n      </div>\n\n      <div \n        ref={scrollContainerRef}\n        className=\"w-full overflow-x-auto overflow-y-visible snap-x snap-mandatory flex items-start px-8 md:px-24 gap-4 md:gap-8 no-scrollbar relative z-10 py-12 md:py-20\"\n      >\n        {items.map((item, index) => (\n          <div \n            key={item.id} \n            onClick={() => setSelectedItem(item)}\n            className=\"snap-center shrink-0 w-[85vw] md:w-[480px] h-[40vh] md:h-[45vh] group relative cursor-pointer p-6\" \n          >\n            {/* 作品卡片容器 */}\n            <div \n              className=\"w-full h-full overflow-hidden bg-gray-100 border-2 border-black rounded-2xl shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] group-hover:shadow-[14px_14px_0px_0px_rgba(0,0,0,0.08)] group-hover:translate-x-[-8px] group-hover:translate-y-[-8px] transition-all duration-500 relative isolate transform-gpu will-change-transform\"\n              style={{ \n                WebkitMaskImage: '-webkit-radial-gradient(white, black)',\n                backfaceVisibility: 'hidden',\n                WebkitBackfaceVisibility: 'hidden'\n              }}\n            >\n               <img \n                src={item.url} \n                alt={item.title} \n                className=\"w-full h-full object-cover filter grayscale group-hover:grayscale-0 transition-all duration-700 group-hover:scale-110 rounded-2xl\"\n              />\n              \n              {/* 懸停遮罩 */}\n              <div className=\"absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-black/5 backdrop-blur-[1.5px] rounded-2xl z-10\">\n                 <div className=\"bg-white border-2 border-black p-4 rounded-full transform scale-0 group-hover:scale-100 transition-transform duration-500 shadow-xl\">\n                    <Maximize2 size={24} className=\"text-black\" />\n                 </div>\n              </div>\n\n              {/* 作品序號 */}\n              <div className=\"absolute bottom-4 right-6 pointer-events-none overflow-hidden h-24 flex items-end z-20 transform-gpu\">\n                 <span \n                   className=\"font-mono text-[90px] font-black text-transparent leading-none opacity-0 group-hover:opacity-60 translate-y-full group-hover:translate-y-0 transition-all duration-700 ease-out antialiased\"\n                   style={{ \n                     WebkitTextStroke: '1px black',\n                     textShadow: '0 0 1px rgba(255,255,255,0.3)'\n                   }}\n                 >\n                   0{index + 1}\n                 </span>\n              </div>\n            </div>\n            \n            {/* 外部標籤內容 */}\n            <div className=\"absolute top-10 left-10 flex justify-between items-start z-30 pointer-events-none\">\n               <span className=\"font-mono text-[10px] text-black font-bold bg-white border border-black px-2.5 py-1 rounded-full shadow-sm\">{item.category}</span>\n            </div>\n\n            <div className=\"absolute bottom-12 left-10 bg-white border border-black p-4 rounded-xl opacity-0 group-hover:opacity-100 transition-all duration-500 translate-y-4 group-hover:translate-y-0 pointer-events-none shadow-xl z-30\">\n               <h3 className=\"text-lg font-bold text-black uppercase tracking-tight\">{item.title}</h3>\n            </div>\n          </div>\n        ))}\n        <div className=\"shrink-0 w-32 md:w-64\" />\n      </div>\n\n      <div className=\"flex md:hidden justify-center items-center gap-3 pb-8 h-8 shrink-0\">\n        {items.map((_, index) => (\n          <div \n            key={index}\n            className={`transition-all duration-300 rounded-full border border-black ${\n              activeScrollIndex === index ? 'w-3 h-3 bg-black' : 'w-2 h-2 bg-transparent opacity-40'\n            }`}\n          />\n        ))}\n      </div>\n\n      {selectedItem && (\n        <div className=\"fixed inset-0 z-[100] bg-white/95 backdrop-blur-xl flex flex-col animate-in fade-in zoom-in duration-300\">\n           <div className=\"flex justify-between items-start px-6 md:px-12 pt-36 md:pt-56 pb-8 border-b border-black/10 shrink-0\">\n              <div className=\"flex flex-col\">\n                <span className=\"font-mono text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-1\">Project Series</span>\n                <h2 className=\"text-3xl md:text-6xl font-bold text-black uppercase leading-none tracking-tighter\">{selectedItem.title}</h2>\n              </div>\n              <button \n                onClick={() => setSelectedItem(null)}\n                className=\"group flex items-center gap-4 mt-2\"\n              >\n                <span className=\"font-mono font-bold text-xs hidden md:block opacity-40 group-hover:opacity-100 transition-opacity\">CLOSE_VIEW</span>\n                <div className=\"bg-black text-white p-3 md:p-4 rounded-full group-hover:scale-110 transition-transform\">\n                  <X className=\"w-5 h-5 md:w-6 md:h-6\" />\n                </div>\n              </button>\n           </div>\n\n           <div className=\"flex-1 overflow-y-auto p-6 md:p-12 scrollable-content\">\n              <div className=\"max-w-7xl mx-auto\">\n                 <div className=\"w-full h-[40vh] md:h-[70vh] mb-12 rounded-3xl overflow-hidden border-2 border-black shadow-2xl\">\n                   <img src={selectedItem.url} alt={selectedItem.title} className=\"w-full h-full object-cover\" />\n                 </div>\n                 \n                 <div className=\"grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 pb-20\">\n                    <div className=\"p-8 bg-gray-50 rounded-3xl border border-black/5 h-fit sticky top-10\">\n                       <h3 className=\"font-mono font-bold text-lg mb-6 border-b border-black/10 pb-4\">INFO</h3>\n                       <p className=\"text-gray-900 font-bold mb-8 leading-relaxed text-lg\">\n                         {selectedItem.description || `Exploration of ${selectedItem.category.toLowerCase()} aesthetics.`}\n                       </p>\n                       <ul className=\"font-mono text-[10px] space-y-3 text-black font-bold uppercase\">\n                         <li className=\"flex justify-between border-b border-black/5 pb-2\">\n                           <span>CATEGORY</span> \n                           <span>{selectedItem.category}</span>\n                         </li>\n                         {selectedItem.year && (\n                           <li className=\"flex justify-between border-b border-black/5 pb-2\">\n                             <span>YEAR</span> \n                             <span>{selectedItem.year}</span>\n                           </li>\n                         )}\n                         {selectedItem.format && (\n                           <li className=\"flex justify-between border-b border-black/5 pb-2\">\n                             <span>FORMAT</span> \n                             <span>{selectedItem.format}</span>\n                           </li>\n                         )}\n                       </ul>\n                    </div>\n                    \n                    {selectedItem.additionalImages?.map((imgUrl, i) => (\n                      <div key={i} className=\"w-full aspect-[4/3] rounded-2xl overflow-hidden border border-black/10 hover:shadow-2xl transition-all duration-500\">\n                         <img src={imgUrl} alt={`Detail ${i}`} className=\"w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700\" />\n                      </div>\n                    ))}\n                 </div>\n              </div>\n           </div>\n        </div>\n      )}\n    </div>\n  );\n};\n"
+            }
+          ]
+        }
+      ]
+    },
+    "createdTimestamp": {
+      "seconds": 1771412698,
+      "nanos": 774000000
+    },
+    "doneTimestamp": {
+      "seconds": 1771412713,
+      "nanos": 827000000
+    }
+  },
+  {
+    "id": 37,
+    "author": "user",
+    "payload": {
+      "type": "text",
+      "text": "另一個問題！我很喜歡你的設計 但view裏面info匡不會像照片一樣移動 可以讓他跟照片同一個移動方法嗎嗎？謝謝",
+      "files": [],
+      "fileUploads": [],
+      "cssBlocks": [],
+      "cMarkNode": {}
+    },
+    "createdTimestamp": {
+      "seconds": 1771412856,
+      "nanos": 522000000
+    }
+  },
+  {
+    "id": 38,
+    "author": "model",
+    "payload": {
+      "type": "thinking",
+      "text": "**Adjusting Modal Flow**\n\nI'm working on integrating the \"INFO\" box within the `Gallery` modal, making it scrollable with the photos, as requested. The current `sticky top-10` attribute needs to be removed from the code. I am exploring how to seamlessly incorporate the info content into the photo flow, rather than remaining fixed. I am also planning on evaluating the user experience impact after this change.\n\n\n**Revising Info Box Positioning**\n\nI'm removing the `sticky` and `h-fit` attributes from the info box in `components/Gallery.tsx`. The goal is to make it flow with the other images in the grid within the `selectedItem` modal, as requested. The modal has a vertical scroll, and now the info box needs to be integrated more smoothly into the visual layout.\n\n\n**Integrating Info Box Element**\n\nI've located the info box within `Gallery.tsx` and successfully removed the `sticky top-10` attributes, as well as `h-fit`, ensuring it now flows with the other photos in the grid. I've confirmed no other fixed positioning logic remains. My next step involves ensuring the info box maintains a visually consistent style with the photo items. I will also make sure the \"landscape 4:3\" aspect ratio for photos is preserved.\n\n\n**Refining Gallery Integration**\n\nI'm now focusing on integrating the info box seamlessly into the gallery modal, making it scroll away like the photos. I've removed the `sticky top-10` attribute and any fixed positioning logic in `Gallery.tsx` within the `selectedItem` modal section. I want to make sure it functions as a regular grid item that scrolls with the photos. I'm also now considering making it have the same hover effect as the image cards.\n\n\n",
+      "cMarkNode": {}
+    },
+    "createdTimestamp": {
+      "seconds": 1771412856,
+      "nanos": 522000000
+    },
+    "doneTimestamp": {
+      "seconds": 1771412867,
+      "nanos": 833000000
+    }
+  },
+  {
+    "id": 39,
+    "author": "model",
+    "payload": {
+      "type": "text",
+      "text": "沒問題！我明白您的意思。原本的設計中，為了讓使用者在滑動看照片時能一直看到作品資訊，我使用了 `sticky`（固定）定位。如果您希望 Info 框也像照片卡片一樣，隨著頁面捲動而自然移出視窗，我們只需要移除固定定位的限制即可。\n\n同時，我也會保留您要求的 **4:3 橫向比例**。\n\n### 更新細節：\n1.  **移除固定定位**：在 `Gallery.tsx` 的詳情視窗（Modal）中，將 Info 框的 `sticky top-10` 移除，讓它成為內容流的一部分。\n2.  **維持 4:3 比例**：確保除了主圖外的照片依然維持橫式比例。\n3.  **優化佈局**：調整了間距與對齊方式，讓 Info 框與照片卡片在視覺上更像是一系列流動的「區塊」。\n\n以下是更新後的代碼：\n\n",
+      "cMarkNode": {}
+    },
+    "createdTimestamp": {
+      "seconds": 1771412867,
+      "nanos": 833000000
+    },
+    "doneTimestamp": {
+      "seconds": 1771412868,
+      "nanos": 71000000
+    }
+  },
+  {
+    "id": 40,
+    "author": "model",
+    "payload": {
+      "type": "generationTable",
+      "entries": [
+        {
+          "path": "components/Gallery.tsx",
+          "generationType": 1,
+          "isDone": true,
+          "description": "移除詳情視窗中 Info 框的固定定位 (sticky)，使其隨頁面捲動自然移動，並維持附加照片為 4:3 比例。",
+          "diffs": [
+            {
+              "target": "",
+              "replacement": "\nimport React, { useRef, useState, useEffect } from 'react';\nimport { GalleryItem } from '../types';\nimport { ArrowRight, X, Maximize2 } from 'lucide-react';\n\ninterface GalleryProps {\n  title: string;\n  items: GalleryItem[];\n  themeColor?: string;\n}\n\nexport const Gallery: React.FC<GalleryProps> = ({ title, items, themeColor = \"#CCFF00\" }) => {\n  const scrollContainerRef = useRef<HTMLDivElement>(null);\n  const [selectedItem, setSelectedItem] = useState<GalleryItem | null>(null);\n  const [activeScrollIndex, setActiveScrollIndex] = useState(0);\n\n  const handleScroll = () => {\n    if (scrollContainerRef.current) {\n      const scrollLeft = scrollContainerRef.current.scrollLeft;\n      const approximateItemWidth = window.innerWidth * 0.85; \n      const index = Math.round(scrollLeft / approximateItemWidth);\n      const clampedIndex = Math.max(0, Math.min(index, items.length - 1));\n      \n      if (clampedIndex !== activeScrollIndex) {\n        setActiveScrollIndex(clampedIndex);\n      }\n    }\n  };\n\n  useEffect(() => {\n    const container = scrollContainerRef.current;\n    if (container) {\n      container.addEventListener('scroll', handleScroll);\n      return () => container.removeEventListener('scroll', handleScroll);\n    }\n  }, [activeScrollIndex]);\n\n  const scrollRight = () => {\n    if (scrollContainerRef.current) {\n      scrollContainerRef.current.scrollBy({ left: 400, behavior: 'smooth' });\n    }\n  };\n\n  return (\n    <div className=\"h-full w-full bg-white flex flex-col justify-start relative border-t border-black pt-28 md:pt-36 overflow-hidden\">\n      \n      {/* 網格背景 */}\n      <div className=\"absolute inset-0 opacity-10 pointer-events-none\" \n           style={{ backgroundImage: 'linear-gradient(#000 1px, transparent 1px), linear-gradient(90deg, #000 1px, transparent 1px)', backgroundSize: '40px 40px' }}>\n      </div>\n\n      <div className=\"px-8 md:px-24 mb-2 flex justify-between items-end relative z-10 shrink-0\">\n        <div>\n          <h2 className=\"text-5xl md:text-[6.5vw] font-black text-black tracking-tighter uppercase leading-[0.8]\">\n            {title}\n          </h2>\n        </div>\n        <button \n          onClick={scrollRight}\n          className=\"hidden lg:flex items-center gap-3 font-mono text-xs font-bold text-black hover:text-white hover:bg-black transition-all border-2 border-black px-8 py-4 rounded-full mb-1\"\n        >\n          SCROLL_VIEW <ArrowRight size={16} />\n        </button>\n      </div>\n\n      <div \n        ref={scrollContainerRef}\n        className=\"w-full overflow-x-auto overflow-y-visible snap-x snap-mandatory flex items-start px-8 md:px-24 gap-4 md:gap-8 no-scrollbar relative z-10 py-12 md:py-20\"\n      >\n        {items.map((item, index) => (\n          <div \n            key={item.id} \n            onClick={() => setSelectedItem(item)}\n            className=\"snap-center shrink-0 w-[85vw] md:w-[480px] h-[40vh] md:h-[45vh] group relative cursor-pointer p-6\" \n          >\n            {/* 作品卡片容器 */}\n            <div \n              className=\"w-full h-full overflow-hidden bg-gray-100 border-2 border-black rounded-2xl shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] group-hover:shadow-[14px_14px_0px_0px_rgba(0,0,0,0.08)] group-hover:translate-x-[-8px] group-hover:translate-y-[-8px] transition-all duration-500 relative isolate transform-gpu will-change-transform\"\n              style={{ \n                WebkitMaskImage: '-webkit-radial-gradient(white, black)',\n                backfaceVisibility: 'hidden',\n                WebkitBackfaceVisibility: 'hidden'\n              }}\n            >\n               <img \n                src={item.url} \n                alt={item.title} \n                className=\"w-full h-full object-cover filter grayscale group-hover:grayscale-0 transition-all duration-700 group-hover:scale-110 rounded-2xl\"\n              />\n              \n              {/* 懸停遮罩 */}\n              <div className=\"absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-black/5 backdrop-blur-[1.5px] rounded-2xl z-10\">\n                 <div className=\"bg-white border-2 border-black p-4 rounded-full transform scale-0 group-hover:scale-100 transition-transform duration-500 shadow-xl\">\n                    <Maximize2 size={24} className=\"text-black\" />\n                 </div>\n              </div>\n\n              {/* 作品序號 */}\n              <div className=\"absolute bottom-4 right-6 pointer-events-none overflow-hidden h-24 flex items-end z-20 transform-gpu\">\n                 <span \n                   className=\"font-mono text-[90px] font-black text-transparent leading-none opacity-0 group-hover:opacity-60 translate-y-full group-hover:translate-y-0 transition-all duration-700 ease-out antialiased\"\n                   style={{ \n                     WebkitTextStroke: '1px black',\n                     textShadow: '0 0 1px rgba(255,255,255,0.3)'\n                   }}\n                 >\n                   0{index + 1}\n                 </span>\n              </div>\n            </div>\n            \n            {/* 外部標籤內容 */}\n            <div className=\"absolute top-10 left-10 flex justify-between items-start z-30 pointer-events-none\">\n               <span className=\"font-mono text-[10px] text-black font-bold bg-white border border-black px-2.5 py-1 rounded-full shadow-sm\">{item.category}</span>\n            </div>\n\n            <div className=\"absolute bottom-12 left-10 bg-white border border-black p-4 rounded-xl opacity-0 group-hover:opacity-100 transition-all duration-500 translate-y-4 group-hover:translate-y-0 pointer-events-none shadow-xl z-30\">\n               <h3 className=\"text-lg font-bold text-black uppercase tracking-tight\">{item.title}</h3>\n            </div>\n          </div>\n        ))}\n        <div className=\"shrink-0 w-32 md:w-64\" />\n      </div>\n\n      <div className=\"flex md:hidden justify-center items-center gap-3 pb-8 h-8 shrink-0\">\n        {items.map((_, index) => (\n          <div \n            key={index}\n            className={`transition-all duration-300 rounded-full border border-black ${\n              activeScrollIndex === index ? 'w-3 h-3 bg-black' : 'w-2 h-2 bg-transparent opacity-40'\n            }`}\n          />\n        ))}\n      </div>\n\n      {selectedItem && (\n        <div className=\"fixed inset-0 z-[100] bg-white/95 backdrop-blur-xl flex flex-col animate-in fade-in zoom-in duration-300\">\n           {/* Modal Header */}\n           <div className=\"flex justify-between items-start px-6 md:px-12 pt-36 md:pt-56 pb-8 border-b border-black/10 shrink-0\">\n              <div className=\"flex flex-col\">\n                <span className=\"font-mono text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-1\">Project Series</span>\n                <h2 className=\"text-3xl md:text-6xl font-bold text-black uppercase leading-none tracking-tighter\">{selectedItem.title}</h2>\n              </div>\n              <button \n                onClick={() => setSelectedItem(null)}\n                className=\"group flex items-center gap-4 mt-2\"\n              >\n                <span className=\"font-mono font-bold text-xs hidden md:block opacity-40 group-hover:opacity-100 transition-opacity\">CLOSE_VIEW</span>\n                <div className=\"bg-black text-white p-3 md:p-4 rounded-full group-hover:scale-110 transition-transform\">\n                  <X className=\"w-5 h-5 md:w-6 md:h-6\" />\n                </div>\n              </button>\n           </div>\n\n           {/* Modal Content */}\n           <div className=\"flex-1 overflow-y-auto p-6 md:p-12 scrollable-content\">\n              <div className=\"max-w-7xl mx-auto\">\n                 {/* Main Image */}\n                 <div className=\"w-full h-[40vh] md:h-[70vh] mb-12 rounded-3xl overflow-hidden border-2 border-black shadow-2xl\">\n                   <img src={selectedItem.url} alt={selectedItem.title} className=\"w-full h-full object-cover\" />\n                 </div>\n                 \n                 {/* Grid Section - Removed 'sticky' from Info container */}\n                 <div className=\"grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 pb-20\">\n                    {/* INFO BOX - Now moves naturally with scroll */}\n                    <div className=\"p-8 bg-gray-50 rounded-3xl border border-black/5\">\n                       <h3 className=\"font-mono font-bold text-lg mb-6 border-b border-black/10 pb-4\">INFO</h3>\n                       <p className=\"text-gray-900 font-bold mb-8 leading-relaxed text-lg\">\n                         {selectedItem.description || `Exploration of ${selectedItem.category.toLowerCase()} aesthetics.`}\n                       </p>\n                       <ul className=\"font-mono text-[10px] space-y-3 text-black font-bold uppercase\">\n                         <li className=\"flex justify-between border-b border-black/5 pb-2\">\n                           <span>CATEGORY</span> \n                           <span>{selectedItem.category}</span>\n                         </li>\n                         {selectedItem.year && (\n                           <li className=\"flex justify-between border-b border-black/5 pb-2\">\n                             <span>YEAR</span> \n                             <span>{selectedItem.year}</span>\n                           </li>\n                         )}\n                         {selectedItem.format && (\n                           <li className=\"flex justify-between border-b border-black/5 pb-2\">\n                             <span>FORMAT</span> \n                             <span>{selectedItem.format}</span>\n                           </li>\n                         )}\n                       </ul>\n                    </div>\n                    \n                    {/* Additional Images - 4:3 Ratio as requested */}\n                    {selectedItem.additionalImages?.map((imgUrl, i) => (\n                      <div key={i} className=\"w-full aspect-[4/3] rounded-2xl overflow-hidden border border-black/10 hover:shadow-2xl transition-all duration-500\">\n                         <img src={imgUrl} alt={`Detail ${i}`} className=\"w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700\" />\n                      </div>\n                    ))}\n                 </div>\n              </div>\n           </div>\n        </div>\n      )}\n    </div>\n  );\n};\n"
+            }
+          ]
+        }
+      ]
+    },
+    "createdTimestamp": {
+      "seconds": 1771412869,
+      "nanos": 695000000
+    },
+    "doneTimestamp": {
+      "seconds": 1771412885,
+      "nanos": 548000000
+    }
+  },
+  {
+    "id": 42,
+    "author": "user",
+    "payload": {
+      "type": "text",
+      "text": "Projects & Experiments 裡面的 聲體共鳴 Resonant Bodies字體太粗了～字體可以再細一點嗎？",
+      "files": [],
+      "fileUploads": [],
+      "cssBlocks": [],
+      "cMarkNode": {}
+    },
+    "createdTimestamp": {
+      "seconds": 1771418580,
+      "nanos": 673000000
+    }
+  },
+  {
+    "id": 43,
+    "author": "model",
+    "payload": {
+      "type": "thinking",
+      "text": "**Analyzing Font Weight Options**\n\nI'm currently focused on adjusting the title's font weight within the project gallery's detail view (Modal). Examining `Gallery.tsx`, I see the title is rendered as an `h2` with existing classes, specifically `font-bold`. I need to figure out the best way to modify this existing styling.\n\n\n**Refining Font Weight Strategy**\n\nI've been analyzing the user's feedback, focusing on their desire for a thinner font in the project gallery's modal header, specifically for titles like \"聲體共鳴 Resonant Bodies\". The current `font-bold` setting seems too thick. I'm considering using `font-semibold` instead, or potentially even `font-medium`, to reduce the weight. I will change the `font-bold` class to `font-semibold` in the Modal Header. The `Gallery Header` uses a `font-black` (900) font weight, which I will test at a later date.\n\n\n**Adjusting Font Weight Iteratively**\n\nI'm now iterating on font weights, focusing on both modal and card titles. The `font-black` feels excessively heavy, so I'll adjust the main section title to `font-bold` and adjust the modal title to `font-medium` (or `font-semibold`) and project title on the hover card from `font-bold` to `font-semibold`. I'll test these updates and assess the overall visual impact.\n\n\n",
+      "cMarkNode": {}
+    },
+    "createdTimestamp": {
+      "seconds": 1771418580,
+      "nanos": 673000000
+    },
+    "doneTimestamp": {
+      "seconds": 1771418589,
+      "nanos": 267000000
+    }
+  },
+  {
+    "id": 44,
+    "author": "model",
+    "payload": {
+      "type": "generationTable",
+      "entries": [
+        {
+          "path": "components/Gallery.tsx",
+          "generationType": 1,
+          "isDone": true,
+          "description": "將專案名稱與標題的字體粗度調細（從 font-black/font-bold 改為 font-bold/font-medium），以提升優雅感並回應使用者對「聲體共鳴」標題太粗的反饋。",
+          "diffs": [
+            {
+              "target": "",
+              "replacement": "\nimport React, { useRef, useState, useEffect } from 'react';\nimport { GalleryItem } from '../types';\nimport { ArrowRight, X, Maximize2 } from 'lucide-react';\n\ninterface GalleryProps {\n  title: string;\n  items: GalleryItem[];\n  themeColor?: string;\n}\n\nexport const Gallery: React.FC<GalleryProps> = ({ title, items, themeColor = \"#CCFF00\" }) => {\n  const scrollContainerRef = useRef<HTMLDivElement>(null);\n  const [selectedItem, setSelectedItem] = useState<GalleryItem | null>(null);\n  const [activeScrollIndex, setActiveScrollIndex] = useState(0);\n\n  const handleScroll = () => {\n    if (scrollContainerRef.current) {\n      const scrollLeft = scrollContainerRef.current.scrollLeft;\n      const approximateItemWidth = window.innerWidth * 0.85; \n      const index = Math.round(scrollLeft / approximateItemWidth);\n      const clampedIndex = Math.max(0, Math.min(index, items.length - 1));\n      \n      if (clampedIndex !== activeScrollIndex) {\n        setActiveScrollIndex(clampedIndex);\n      }\n    }\n  };\n\n  useEffect(() => {\n    const container = scrollContainerRef.current;\n    if (container) {\n      container.addEventListener('scroll', handleScroll);\n      return () => container.removeEventListener('scroll', handleScroll);\n    }\n  }, [activeScrollIndex]);\n\n  const scrollRight = () => {\n    if (scrollContainerRef.current) {\n      scrollContainerRef.current.scrollBy({ left: 400, behavior: 'smooth' });\n    }\n  };\n\n  return (\n    <div className=\"h-full w-full bg-white flex flex-col justify-start relative border-t border-black pt-28 md:pt-36 overflow-hidden\">\n      \n      {/* 網格背景 */}\n      <div className=\"absolute inset-0 opacity-10 pointer-events-none\" \n           style={{ backgroundImage: 'linear-gradient(#000 1px, transparent 1px), linear-gradient(90deg, #000 1px, transparent 1px)', backgroundSize: '40px 40px' }}>\n      </div>\n\n      <div className=\"px-8 md:px-24 mb-2 flex justify-between items-end relative z-10 shrink-0\">\n        <div>\n          <h2 className=\"text-5xl md:text-[6.5vw] font-bold text-black tracking-tighter uppercase leading-[0.8]\">\n            {title}\n          </h2>\n        </div>\n        <button \n          onClick={scrollRight}\n          className=\"hidden lg:flex items-center gap-3 font-mono text-xs font-bold text-black hover:text-white hover:bg-black transition-all border-2 border-black px-8 py-4 rounded-full mb-1\"\n        >\n          SCROLL_VIEW <ArrowRight size={16} />\n        </button>\n      </div>\n\n      <div \n        ref={scrollContainerRef}\n        className=\"w-full overflow-x-auto overflow-y-visible snap-x snap-mandatory flex items-start px-8 md:px-24 gap-4 md:gap-8 no-scrollbar relative z-10 py-12 md:py-20\"\n      >\n        {items.map((item, index) => (\n          <div \n            key={item.id} \n            onClick={() => setSelectedItem(item)}\n            className=\"snap-center shrink-0 w-[85vw] md:w-[480px] h-[40vh] md:h-[45vh] group relative cursor-pointer p-6\" \n          >\n            {/* 作品卡片容器 */}\n            <div \n              className=\"w-full h-full overflow-hidden bg-gray-100 border-2 border-black rounded-2xl shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] group-hover:shadow-[14px_14px_0px_0px_rgba(0,0,0,0.08)] group-hover:translate-x-[-8px] group-hover:translate-y-[-8px] transition-all duration-500 relative isolate transform-gpu will-change-transform\"\n              style={{ \n                WebkitMaskImage: '-webkit-radial-gradient(white, black)',\n                backfaceVisibility: 'hidden',\n                WebkitBackfaceVisibility: 'hidden'\n              }}\n            >\n               <img \n                src={item.url} \n                alt={item.title} \n                className=\"w-full h-full object-cover filter grayscale group-hover:grayscale-0 transition-all duration-700 group-hover:scale-110 rounded-2xl\"\n              />\n              \n              {/* 懸停遮罩 */}\n              <div className=\"absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-black/5 backdrop-blur-[1.5px] rounded-2xl z-10\">\n                 <div className=\"bg-white border-2 border-black p-4 rounded-full transform scale-0 group-hover:scale-100 transition-transform duration-500 shadow-xl\">\n                    <Maximize2 size={24} className=\"text-black\" />\n                 </div>\n              </div>\n\n              {/* 作品序號 */}\n              <div className=\"absolute bottom-4 right-6 pointer-events-none overflow-hidden h-24 flex items-end z-20 transform-gpu\">\n                 <span \n                   className=\"font-mono text-[90px] font-black text-transparent leading-none opacity-0 group-hover:opacity-60 translate-y-full group-hover:translate-y-0 transition-all duration-700 ease-out antialiased\"\n                   style={{ \n                     WebkitTextStroke: '1px black',\n                     textShadow: '0 0 1px rgba(255,255,255,0.3)'\n                   }}\n                 >\n                   0{index + 1}\n                 </span>\n              </div>\n            </div>\n            \n            {/* 外部標籤內容 */}\n            <div className=\"absolute top-10 left-10 flex justify-between items-start z-30 pointer-events-none\">\n               <span className=\"font-mono text-[10px] text-black font-bold bg-white border border-black px-2.5 py-1 rounded-full shadow-sm\">{item.category}</span>\n            </div>\n\n            <div className=\"absolute bottom-12 left-10 bg-white border border-black p-4 rounded-xl opacity-0 group-hover:opacity-100 transition-all duration-500 translate-y-4 group-hover:translate-y-0 pointer-events-none shadow-xl z-30\">\n               <h3 className=\"text-lg font-medium text-black uppercase tracking-tight\">{item.title}</h3>\n            </div>\n          </div>\n        ))}\n        <div className=\"shrink-0 w-32 md:w-64\" />\n      </div>\n\n      <div className=\"flex md:hidden justify-center items-center gap-3 pb-8 h-8 shrink-0\">\n        {items.map((_, index) => (\n          <div \n            key={index}\n            className={`transition-all duration-300 rounded-full border border-black ${\n              activeScrollIndex === index ? 'w-3 h-3 bg-black' : 'w-2 h-2 bg-transparent opacity-40'\n            }`}\n          />\n        ))}\n      </div>\n\n      {selectedItem && (\n        <div className=\"fixed inset-0 z-[100] bg-white/95 backdrop-blur-xl flex flex-col animate-in fade-in zoom-in duration-300\">\n           {/* Modal Header */}\n           <div className=\"flex justify-between items-start px-6 md:px-12 pt-36 md:pt-56 pb-8 border-b border-black/10 shrink-0\">\n              <div className=\"flex flex-col\">\n                <span className=\"font-mono text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-1\">Project Series</span>\n                <h2 className=\"text-3xl md:text-6xl font-medium text-black uppercase leading-none tracking-tighter\">{selectedItem.title}</h2>\n              </div>\n              <button \n                onClick={() => setSelectedItem(null)}\n                className=\"group flex items-center gap-4 mt-2\"\n              >\n                <span className=\"font-mono font-bold text-xs hidden md:block opacity-40 group-hover:opacity-100 transition-opacity\">CLOSE_VIEW</span>\n                <div className=\"bg-black text-white p-3 md:p-4 rounded-full group-hover:scale-110 transition-transform\">\n                  <X className=\"w-5 h-5 md:w-6 md:h-6\" />\n                </div>\n              </button>\n           </div>\n\n           {/* Modal Content */}\n           <div className=\"flex-1 overflow-y-auto p-6 md:p-12 scrollable-content\">\n              <div className=\"max-w-7xl mx-auto\">\n                 {/* Main Image */}\n                 <div className=\"w-full h-[40vh] md:h-[70vh] mb-12 rounded-3xl overflow-hidden border-2 border-black shadow-2xl\">\n                   <img src={selectedItem.url} alt={selectedItem.title} className=\"w-full h-full object-cover\" />\n                 </div>\n                 \n                 {/* Grid Section */}\n                 <div className=\"grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 pb-20\">\n                    {/* INFO BOX */}\n                    <div className=\"p-8 bg-gray-50 rounded-3xl border border-black/5\">\n                       <h3 className=\"font-mono font-bold text-lg mb-6 border-b border-black/10 pb-4\">INFO</h3>\n                       <p className=\"text-gray-900 font-medium mb-8 leading-relaxed text-lg\">\n                         {selectedItem.description || `Exploration of ${selectedItem.category.toLowerCase()} aesthetics.`}\n                       </p>\n                       <ul className=\"font-mono text-[10px] space-y-3 text-black font-bold uppercase\">\n                         <li className=\"flex justify-between border-b border-black/5 pb-2\">\n                           <span>CATEGORY</span> \n                           <span>{selectedItem.category}</span>\n                         </li>\n                         {selectedItem.year && (\n                           <li className=\"flex justify-between border-b border-black/5 pb-2\">\n                             <span>YEAR</span> \n                             <span>{selectedItem.year}</span>\n                           </li>\n                         )}\n                         {selectedItem.format && (\n                           <li className=\"flex justify-between border-b border-black/5 pb-2\">\n                             <span>FORMAT</span> \n                             <span>{selectedItem.format}</span>\n                           </li>\n                         )}\n                       </ul>\n                    </div>\n                    \n                    {/* Additional Images - 4:3 Ratio */}\n                    {selectedItem.additionalImages?.map((imgUrl, i) => (\n                      <div key={i} className=\"w-full aspect-[4/3] rounded-2xl overflow-hidden border border-black/10 hover:shadow-2xl transition-all duration-500\">\n                         <img src={imgUrl} alt={`Detail ${i}`} className=\"w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700\" />\n                      </div>\n                    ))}\n                 </div>\n              </div>\n           </div>\n        </div>\n      )}\n    </div>\n  );\n};\n"
+            }
+          ]
+        }
+      ]
+    },
+    "createdTimestamp": {
+      "seconds": 1771418589,
+      "nanos": 267000000
+    },
+    "doneTimestamp": {
+      "seconds": 1771418603,
+      "nanos": 354000000
+    }
+  },
+  {
+    "id": 46,
+    "author": "user",
+    "payload": {
+      "type": "text",
+      "text": "完美！愛你",
+      "files": [],
+      "fileUploads": [],
+      "cssBlocks": [],
+      "cMarkNode": {}
+    },
+    "createdTimestamp": {
+      "seconds": 1771418614,
+      "nanos": 641000000
+    }
+  },
+  {
+    "id": 47,
+    "author": "model",
+    "payload": {
+      "type": "thinking",
+      "text": ""
+    },
+    "createdTimestamp": {
+      "seconds": 1771418614,
+      "nanos": 641000000
+    },
+    "doneTimestamp": {
+      "seconds": 1771418617,
+      "nanos": 325000000
+    }
+  },
+  {
+    "id": 48,
+    "author": "model",
+    "payload": {
+      "type": "text",
+      "text": "太棒了！很高興能幫上忙。這份攝影作品集現在看起來既有視覺張力又不失優雅的細節，特別是那個橫式比例的 4:3 作品展示空間，非常適合呈現攝影師的專業感。\n\n祝你的攝影事業大展鴻圖，如果有任何其他想調整的地方，隨時回來找我！📸✨",
+      "cMarkNode": {}
+    },
+    "createdTimestamp": {
+      "seconds": 1771418617,
+      "nanos": 325000000
+    },
+    "doneTimestamp": {
+      "seconds": 1771418617,
+      "nanos": 500000000
+    }
+  },
+  {
+    "id": 49,
+    "author": "user",
+    "payload": {
+      "type": "text",
+      "text": "我有問題！請問我的description該如何分行啊？我想要打\n\n⾮語⾔溝通的詩篇——⾝體、聲⾳與影像的共鳴 \n\n我的創作靈感多來自對「溝通恐懼症」的觀察，探索語言之外的連結可能。2023年，我在成功大學科技藝術研究所發表作品《融聲共鳴》，運用Kinect與Processing生成即時聲音，研究肢體語言如何作為語言的替代形式，並透過參與者體驗與回饋，思考沉浸式藝術中的情感表達",
+      "files": [],
+      "fileUploads": [],
+      "cssBlocks": [],
+      "codeSelection": {
+        "path": "/constants.ts",
+        "startLineNumber": 78,
+        "endLineNumber": 78,
+        "text": "⾮語⾔溝通的詩篇——⾝體、聲⾳與影像的共鳴 我的創作靈感多來自對「溝通恐懼症」的觀察，探索語言之外的連結可能。2023年，我在成功大學科技藝術研究所發表作品《融聲共鳴》，運用Kinect與Processing生成即時聲音，研究肢體語言如何作為語言的替代形式，並透過參與者體驗與回饋，思考沉浸式藝術中的情感表達"
+      },
+      "cMarkNode": {}
+    },
+    "createdTimestamp": {
+      "seconds": 1771418951,
+      "nanos": 818000000
+    }
+  },
+  {
+    "id": 50,
+    "author": "model",
+    "payload": {
+      "type": "thinking",
+      "text": "**Considering Line Breaks**\n\nI'm currently focused on how to best implement line breaks within the `description` field of the `GalleryItem` in `constants.ts`. The main challenge is ensuring these line breaks render correctly in the UI. I'm exploring various options to achieve this, weighing the pros and cons of different approaches.\n\n\n**Implementing Line Breaks**\n\nI've determined the best approach involves incorporating the `whitespace-pre-wrap` CSS class into the `<p>` tag within `Gallery.tsx`. This aligns with the existing implementation in `Hero.tsx`. I'll update `constants.ts` to include the `\\n` characters in the description strings. This provides a clean and consistent solution for rendering line breaks as requested by the user.\n\n\n**Refining Code Implementation**\n\nI'm now implementing the line break solution. I've updated `constants.ts` to include the user's provided multi-line description string, either using template literals or `\\n` characters to ensure the desired formatting. Next, I'll incorporate the `whitespace-pre-wrap` CSS class into the `<p>` tag within `Gallery.tsx`'s modal to handle the line breaks, aligning with the approach in `Hero.tsx`. After reviewing the changes to `constants.ts` and `Gallery.tsx`, the code is ready for testing.\n\n\n**Updating Description String**\n\nI've updated the `u2` `description` in `constants.ts` to include the user's multi-line string. To ensure optimal formatting, I decided to use template literals rather than `\\n` characters, which creates better readability. Furthermore, I'll revisit `Gallery.tsx` to double-check the `<p>` tag's `className` to ensure it continues to handle line breaks correctly. Specifically, I'll check line ~173 of the modal.\n\n\n",
+      "cMarkNode": {}
+    },
+    "createdTimestamp": {
+      "seconds": 1771418951,
+      "nanos": 818000000
+    },
+    "doneTimestamp": {
+      "seconds": 1771418959,
+      "nanos": 399000000
+    }
+  },
+  {
+    "id": 51,
+    "author": "model",
+    "payload": {
+      "type": "text",
+      "text": "要在作品集詳情中實現文字分行（換行），我們需要做兩個小調整：\n\n1.  **在 `constants.ts` 中**：使用「反引號 (Backticks `` ` ``)」來包圍文字，這樣你直接按 Enter 鍵產生的分行就會被包含在字串中。\n2.  **在 `Gallery.tsx` 中**：在顯示描述的 HTML 標籤上加入 Tailwind 的 `whitespace-pre-wrap` 類別，這樣瀏覽器才會真正渲染出字串裡的換行符號。\n\n### 更新規格：\n1.  **文字格式化**：將 `GALLERY_URBAN_DATA` 中的描述改為多行格式。\n2.  **渲染優化**：在 `Gallery` 組件的詳情視窗（Modal）描述段落加入 `whitespace-pre-wrap`。\n\n以下是修改後的代碼：\n\n",
+      "cMarkNode": {}
+    },
+    "createdTimestamp": {
+      "seconds": 1771418959,
+      "nanos": 399000000
+    },
+    "doneTimestamp": {
+      "seconds": 1771418959,
+      "nanos": 541000000
+    }
+  },
+  {
+    "id": 52,
+    "author": "model",
+    "payload": {
+      "type": "generationTable",
+      "entries": [
+        {
+          "path": "constants.ts",
+          "generationType": 1,
+          "isDone": true,
+          "description": "將專案描述改為多行字串格式（使用反引號）。",
+          "diffs": [
+            {
+              "target": "",
+              "replacement": "\nimport { ExperienceItem, GalleryItem, SectionId } from './types';\n\n/**\n * ==========================================\n * 1. 品牌與基礎資訊 (Identity & Logo)\n * ==========================================\n */\nexport const ARTIST_NAME = \"RAYRAY PENG\"; \nexport const APP_NAME = \"Rayray Peng\"; \nexport const APP_TITLE = \"Rayray Peng Portfolio\";\n\n/**\n * ==========================================\n * 2. 首頁文案 (Hero Section Content)\n * ==========================================\n */\nexport const HERO_CONTENT = {\n  badge: \"2026 PORTFOLIO\",\n  location: \"TAIPEI / WORLDWIDE\",\n  mainTitleTop: \"VISUAL\",\n  mainTitleBottom: \"CREATOR\",\n  descriptionTitle: \"RAYRAY PENG\",\n  descriptionBody: `影像創作者｜跨域視覺實踐\\nVisual Creator | Interdisciplinary Practice\\n\\n以攝影為核心，延伸至空間、敘事與感知系統的探索。\\nCentered on photography, extending into spatial and perceptual systems.` \n};\n\n/**\n * ==========================================\n * 3. 關於我文案 (About Section Content)\n * ==========================================\n */\nexport const ABOUT_CONTENT = {\n  badge: \"// ABOUT_ME\",\n  mainQuote: \"I don’t only create images.\",\n  subQuote: \"I build ideas into projects.\",\n  paragraphEn: \"Through interdisciplinary exploration, I expand my perspective in tech-art practices, contributing from concept development to execution.With both aesthetic sensitivity and hands-on ability, I bridge vision and production within collaborative teams.\",\n  paragraphZh: \"透過跨領域的學習與觀察，我拓展科技藝術的視野，從概念發想到實際執行，參與專案的生成過程。同時具備美感與實作能力，使我能在團隊中有效轉譯想法，推動創意落地。\",\n  stats: [\n    { label: \"Freelance Photographer\", value: \"03\", suffix: \"+\" },\n    { label: \"Years Work Experience\", value: \"02\", suffix: \"+\" }\n  ],\n  establishedYear: \"EST. 2016\"\n};\n\n/**\n * ==========================================\n * 4. Urban 作品集設定 (Gallery Urban)\n * ==========================================\n */\nexport const URBAN_SECTION_CONFIG = {\n  title: \"Projects & Experiments\",\n  subtitle: \"Series_001\",\n  themeColor: \"#E97040\" \n};\n\nexport const GALLERY_URBAN_DATA: GalleryItem[] = [\n  { \n    id: 'u1', \n    url: 'https://image2url.com/r2/default/images/1771412282990-01e4298d-e717-4a09-a9eb-a7400e2c862a.jpeg', \n    title: '聲體共鳴 Resonant Bodies', \n    category: 'Project',\n    year: '2025',\n    format: 'Mixed Media / Interactive Art',\n    description: `作品源自對於人群與社交的焦慮感。\n期望透過自製樂器的方式，與世界進行深度對話，探索聲音與肉體之間的共振邊界。`, \n    additionalImages: [\n      'https://image2url.com/r2/default/images/1771412361503-df4f93e4-9aea-4248-a2d7-28b906b223c3.jpeg',\n      'https://image2url.com/r2/default/images/1771412527549-66bc0e66-49ea-4c8a-97c8-822e7b76ce30.jpeg',\n      'https://image2url.com/r2/default/images/1771412448124-71315565-28fe-403b-a0c3-71df0ce12bf9.jpeg'\n    ]\n  },\n  { \n    id: 'u2', \n    url: 'https://images.unsplash.com/photo-1444723121867-7a241cacace9?auto=format&fit=crop&q=80', \n    title: '融聲共鳴 Free conversation', \n    category: 'Project',\n    year: '2023',\n    format: 'Mixed Media / Interactive Art',\n    description: `⾮語⾔溝通的詩篇——⾝體、聲⾳與影像的共鳴 \n\n我的創作靈感多來自對「溝通恐懼症」的觀察，探索語言之外的連結可能。2023年，我在成功大學科技藝術研究所發表作品《融聲共鳴》，運用Kinect與Processing生成即時聲音，研究肢體語言如何作為語言的替代形式，並透過參與者體驗與回饋，思考沉浸式藝術中的情感表達`, \n    additionalImages: [\n      'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&q=80'\n    ]\n  },\n  { \n    id: 'u3', \n    url: 'https://images.unsplash.com/photo-1493238792040-e7141f4f7814?auto=format&fit=crop&q=80', \n    title: 'Ghost Traffic', \n    category: 'Street',\n    year: '2022',\n    format: 'Digital / Long Exposure',\n    description: \"快門下的時間流動。車輛化為光流，象徵著現代人在城市中快速移動卻不留痕跡的生存狀態。\", \n    additionalImages: [\n      'https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&q=80'\n    ]\n  }\n];\n\n/**\n * ==========================================\n * 5. Portrait 作品集設定\n * ==========================================\n */\nexport const PORTRAIT_SECTION_CONFIG = {\n  title: \"PORTRAIT\",\n  subtitle: \"Series_002\",\n  themeColor: \"#A9BD70\" \n};\n\nexport const GALLERY_PORTRAIT_DATA: GalleryItem[] = [\n  { \n    id: 'p1', \n    url: 'https://picsum.photos/800/1200?random=5', \n    title: 'The Gaze', \n    category: 'Studio', \n    year: '2024',\n    format: 'Medium Format Digital',\n    description: \"肖像攝影的核心在於靈魂的對視。透過特寫捕捉被攝者最真實的情感流露。\" \n  },\n  { \n    id: 'p2', \n    url: 'https://picsum.photos/800/1200?random=6', \n    title: 'Chiaroscuro', \n    category: 'Light', \n    year: '2023',\n    format: 'Artificial Lighting',\n    description: \"古典光影的現代演繹。利用強烈明暗對比營造出戲劇性的空間感。\" \n  },\n];\n\n/**\n * ==========================================\n * 6. 導覽列設定 (Navigation)\n * ==========================================\n */\nexport const SECTIONS = [\n  { id: SectionId.HERO, label: 'HOME' },\n  { id: SectionId.ABOUT, label: 'ABOUT' },\n  { id: SectionId.GALLERY_1, label: 'PROJECTS' },\n  { id: SectionId.GALLERY_2, label: 'PORTRAIT' },\n  { id: SectionId.CV, label: 'RESUME' },\n  { id: SectionId.CONTACT, label: 'CONTACT' },\n];\n\nexport const THEME_COLORS = {\n  primary: \"#E97040\",\n  secondary: \"#A9BD70\",\n  background: \"#FFFFFF\", \n  text: \"#050505\"\n};\n\nexport const EXPERIENCE_DATA: ExperienceItem[] = [\n  {\n    id: '1',\n    year: '2023 - Present',\n    title: 'Senior Freelance Photographer',\n    company: 'Self-Employed / 自由接案',\n    description: 'Specializing in commercial portraits and brand visual storytelling.',\n  },\n  {\n    id: '2',\n    year: '2020 - 2023',\n    title: 'Visual Director',\n    company: 'LightYear Studio / 工作室',\n    description: 'Led a 5-person video team for large-scale ad projects.',\n  },\n  {\n    id: '3',\n    year: '2018 - 2020',\n    title: 'Photojournalist',\n    company: 'Urban Life Magazine / 城市生活雜誌',\n    description: 'Covered urban culture and interviews.',\n  },\n  {\n    id: '4',\n    year: '2016',\n    title: 'BFA in Visual Communication',\n    company: 'National Taiwan University of Arts / 台灣藝術大學',\n    description: 'Major in Photography and Motion Graphics.',\n  },\n];\n\nexport const CONTACT_INFO = {\n  email: \"hello@rayraypeng.studio\",\n  instagram: \"@rayray.vision\",\n  location: \"Taipei, Taiwan\",\n  phone: \"+886 912 345 678\"\n};\n"
+            }
+          ]
+        },
+        {
+          "path": "components/Gallery.tsx",
+          "generationType": 1,
+          "isDone": true,
+          "description": "在詳情視窗的描述文字加入 whitespace-pre-wrap 類別，以正確顯示分行。",
+          "diffs": [
+            {
+              "target": "",
+              "replacement": "\nimport React, { useRef, useState, useEffect } from 'react';\nimport { GalleryItem } from '../types';\nimport { ArrowRight, X, Maximize2 } from 'lucide-react';\n\ninterface GalleryProps {\n  title: string;\n  items: GalleryItem[];\n  themeColor?: string;\n}\n\nexport const Gallery: React.FC<GalleryProps> = ({ title, items, themeColor = \"#CCFF00\" }) => {\n  const scrollContainerRef = useRef<HTMLDivElement>(null);\n  const [selectedItem, setSelectedItem] = useState<GalleryItem | null>(null);\n  const [activeScrollIndex, setActiveScrollIndex] = useState(0);\n\n  const handleScroll = () => {\n    if (scrollContainerRef.current) {\n      const scrollLeft = scrollContainerRef.current.scrollLeft;\n      const approximateItemWidth = window.innerWidth * 0.85; \n      const index = Math.round(scrollLeft / approximateItemWidth);\n      const clampedIndex = Math.max(0, Math.min(index, items.length - 1));\n      \n      if (clampedIndex !== activeScrollIndex) {\n        setActiveScrollIndex(clampedIndex);\n      }\n    }\n  };\n\n  useEffect(() => {\n    const container = scrollContainerRef.current;\n    if (container) {\n      container.addEventListener('scroll', handleScroll);\n      return () => container.removeEventListener('scroll', handleScroll);\n    }\n  }, [activeScrollIndex]);\n\n  const scrollRight = () => {\n    if (scrollContainerRef.current) {\n      scrollContainerRef.current.scrollBy({ left: 400, behavior: 'smooth' });\n    }\n  };\n\n  return (\n    <div className=\"h-full w-full bg-white flex flex-col justify-start relative border-t border-black pt-28 md:pt-36 overflow-hidden\">\n      \n      {/* 網格背景 */}\n      <div className=\"absolute inset-0 opacity-10 pointer-events-none\" \n           style={{ backgroundImage: 'linear-gradient(#000 1px, transparent 1px), linear-gradient(90deg, #000 1px, transparent 1px)', backgroundSize: '40px 40px' }}>\n      </div>\n\n      <div className=\"px-8 md:px-24 mb-2 flex justify-between items-end relative z-10 shrink-0\">\n        <div>\n          <h2 className=\"text-5xl md:text-[6.5vw] font-bold text-black tracking-tighter uppercase leading-[0.8]\">\n            {title}\n          </h2>\n        </div>\n        <button \n          onClick={scrollRight}\n          className=\"hidden lg:flex items-center gap-3 font-mono text-xs font-bold text-black hover:text-white hover:bg-black transition-all border-2 border-black px-8 py-4 rounded-full mb-1\"\n        >\n          SCROLL_VIEW <ArrowRight size={16} />\n        </button>\n      </div>\n\n      <div \n        ref={scrollContainerRef}\n        className=\"w-full overflow-x-auto overflow-y-visible snap-x snap-mandatory flex items-start px-8 md:px-24 gap-4 md:gap-8 no-scrollbar relative z-10 py-12 md:py-20\"\n      >\n        {items.map((item, index) => (\n          <div \n            key={item.id} \n            onClick={() => setSelectedItem(item)}\n            className=\"snap-center shrink-0 w-[85vw] md:w-[480px] h-[40vh] md:h-[45vh] group relative cursor-pointer p-6\" \n          >\n            {/* 作品卡片容器 */}\n            <div \n              className=\"w-full h-full overflow-hidden bg-gray-100 border-2 border-black rounded-2xl shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] group-hover:shadow-[14px_14px_0px_0px_rgba(0,0,0,0.08)] group-hover:translate-x-[-8px] group-hover:translate-y-[-8px] transition-all duration-500 relative isolate transform-gpu will-change-transform\"\n              style={{ \n                WebkitMaskImage: '-webkit-radial-gradient(white, black)',\n                backfaceVisibility: 'hidden',\n                WebkitBackfaceVisibility: 'hidden'\n              }}\n            >\n               <img \n                src={item.url} \n                alt={item.title} \n                className=\"w-full h-full object-cover filter grayscale group-hover:grayscale-0 transition-all duration-700 group-hover:scale-110 rounded-2xl\"\n              />\n              \n              {/* 懸停遮罩 */}\n              <div className=\"absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-black/5 backdrop-blur-[1.5px] rounded-2xl z-10\">\n                 <div className=\"bg-white border-2 border-black p-4 rounded-full transform scale-0 group-hover:scale-100 transition-transform duration-500 shadow-xl\">\n                    <Maximize2 size={24} className=\"text-black\" />\n                 </div>\n              </div>\n\n              {/* 作品序號 */}\n              <div className=\"absolute bottom-4 right-6 pointer-events-none overflow-hidden h-24 flex items-end z-20 transform-gpu\">\n                 <span \n                   className=\"font-mono text-[90px] font-black text-transparent leading-none opacity-0 group-hover:opacity-60 translate-y-full group-hover:translate-y-0 transition-all duration-700 ease-out antialiased\"\n                   style={{ \n                     WebkitTextStroke: '1px black',\n                     textShadow: '0 0 1px rgba(255,255,255,0.3)'\n                   }}\n                 >\n                   0{index + 1}\n                 </span>\n              </div>\n            </div>\n            \n            {/* 外部標籤內容 */}\n            <div className=\"absolute top-10 left-10 flex justify-between items-start z-30 pointer-events-none\">\n               <span className=\"font-mono text-[10px] text-black font-bold bg-white border border-black px-2.5 py-1 rounded-full shadow-sm\">{item.category}</span>\n            </div>\n\n            <div className=\"absolute bottom-12 left-10 bg-white border border-black p-4 rounded-xl opacity-0 group-hover:opacity-100 transition-all duration-500 translate-y-4 group-hover:translate-y-0 pointer-events-none shadow-xl z-30\">\n               <h3 className=\"text-lg font-medium text-black uppercase tracking-tight\">{item.title}</h3>\n            </div>\n          </div>\n        ))}\n        <div className=\"shrink-0 w-32 md:w-64\" />\n      </div>\n\n      <div className=\"flex md:hidden justify-center items-center gap-3 pb-8 h-8 shrink-0\">\n        {items.map((_, index) => (\n          <div \n            key={index}\n            className={`transition-all duration-300 rounded-full border border-black ${\n              activeScrollIndex === index ? 'w-3 h-3 bg-black' : 'w-2 h-2 bg-transparent opacity-40'\n            }`}\n          />\n        ))}\n      </div>\n\n      {selectedItem && (\n        <div className=\"fixed inset-0 z-[100] bg-white/95 backdrop-blur-xl flex flex-col animate-in fade-in zoom-in duration-300\">\n           {/* Modal Header */}\n           <div className=\"flex justify-between items-start px-6 md:px-12 pt-36 md:pt-56 pb-8 border-b border-black/10 shrink-0\">\n              <div className=\"flex flex-col\">\n                <span className=\"font-mono text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-1\">Project Series</span>\n                <h2 className=\"text-3xl md:text-6xl font-medium text-black uppercase leading-none tracking-tighter\">{selectedItem.title}</h2>\n              </div>\n              <button \n                onClick={() => setSelectedItem(null)}\n                className=\"group flex items-center gap-4 mt-2\"\n              >\n                <span className=\"font-mono font-bold text-xs hidden md:block opacity-40 group-hover:opacity-100 transition-opacity\">CLOSE_VIEW</span>\n                <div className=\"bg-black text-white p-3 md:p-4 rounded-full group-hover:scale-110 transition-transform\">\n                  <X className=\"w-5 h-5 md:w-6 md:h-6\" />\n                </div>\n              </button>\n           </div>\n\n           {/* Modal Content */}\n           <div className=\"flex-1 overflow-y-auto p-6 md:p-12 scrollable-content\">\n              <div className=\"max-w-7xl mx-auto\">\n                 {/* Main Image */}\n                 <div className=\"w-full h-[40vh] md:h-[70vh] mb-12 rounded-3xl overflow-hidden border-2 border-black shadow-2xl\">\n                   <img src={selectedItem.url} alt={selectedItem.title} className=\"w-full h-full object-cover\" />\n                 </div>\n                 \n                 {/* Grid Section */}\n                 <div className=\"grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 pb-20\">\n                    {/* INFO BOX */}\n                    <div className=\"p-8 bg-gray-50 rounded-3xl border border-black/5\">\n                       <h3 className=\"font-mono font-bold text-lg mb-6 border-b border-black/10 pb-4\">INFO</h3>\n                       <p className=\"text-gray-900 font-medium mb-8 leading-relaxed text-lg whitespace-pre-wrap\">\n                         {selectedItem.description || `Exploration of ${selectedItem.category.toLowerCase()} aesthetics.`}\n                       </p>\n                       <ul className=\"font-mono text-[10px] space-y-3 text-black font-bold uppercase\">\n                         <li className=\"flex justify-between border-b border-black/5 pb-2\">\n                           <span>CATEGORY</span> \n                           <span>{selectedItem.category}</span>\n                         </li>\n                         {selectedItem.year && (\n                           <li className=\"flex justify-between border-b border-black/5 pb-2\">\n                             <span>YEAR</span> \n                             <span>{selectedItem.year}</span>\n                           </li>\n                         )}\n                         {selectedItem.format && (\n                           <li className=\"flex justify-between border-b border-black/5 pb-2\">\n                             <span>FORMAT</span> \n                             <span>{selectedItem.format}</span>\n                           </li>\n                         )}\n                       </ul>\n                    </div>\n                    \n                    {/* Additional Images - 4:3 Ratio */}\n                    {selectedItem.additionalImages?.map((imgUrl, i) => (\n                      <div key={i} className=\"w-full aspect-[4/3] rounded-2xl overflow-hidden border border-black/10 hover:shadow-2xl transition-all duration-500\">\n                         <img src={imgUrl} alt={`Detail ${i}`} className=\"w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700\" />\n                      </div>\n                    ))}\n                 </div>\n              </div>\n           </div>\n        </div>\n      )}\n    </div>\n  );\n};\n"
+            }
+          ]
+        }
+      ]
+    },
+    "createdTimestamp": {
+      "seconds": 1771418960,
+      "nanos": 930000000
+    },
+    "doneTimestamp": {
+      "seconds": 1771418972,
+      "nanos": 351000000
+    }
+  },
+  {
+    "id": 54,
+    "author": "user",
+    "payload": {
+      "type": "text",
+      "text": "另一個問題！我的u2可以新增youtube影片嗎？格式該怎麼辦呢？",
+      "files": [],
+      "fileUploads": [],
+      "cssBlocks": [],
+      "codeSelection": {
+        "path": "/constants.ts",
+        "startLineNumber": 73,
+        "endLineNumber": 74,
+        "text": "    id: 'u2', \n"
+      },
+      "cMarkNode": {}
+    },
+    "createdTimestamp": {
+      "seconds": 1771419128,
+      "nanos": 830000000
+    }
+  },
+  {
+    "id": 55,
+    "author": "model",
+    "payload": {
+      "type": "thinking",
+      "text": "**Considering Portfolio Integration**\n\nI'm currently focused on integrating YouTube videos into the portfolio. My primary task is updating the `GalleryItem` type to accommodate video formats, either through a `youtubeId` or `videoUrl` field. I'll need to then update data within `constants.ts` to reflect this change.\n\n\n**Implementing YouTube Embedding**\n\nI've just added the `youtubeId` field to the `GalleryItem` type in `types.ts`, and updated the corresponding item in `constants.ts` to include my chosen placeholder. Now, I'm focusing on the `Gallery.tsx` component. I'm going to update the modal to render an `<iframe>` if a `youtubeId` is present. I'll replace the main image section with the video player when a video is selected. I need to make sure the video is responsive and integrated into the design.\n\n\n**Refining Modal Content**\n\nI've updated the modal in `Gallery.tsx` with a conditional block that renders an iframe when `youtubeId` exists, dynamically setting the `src` attribute. I added the necessary attributes for `allow`, `title`, and ensured it's responsive. I'm satisfied with the basic implementation.\n\n\n",
+      "cMarkNode": {}
+    },
+    "createdTimestamp": {
+      "seconds": 1771419128,
+      "nanos": 830000000
+    },
+    "doneTimestamp": {
+      "seconds": 1771419137,
+      "nanos": 1000000
+    }
+  },
+  {
+    "id": 56,
+    "author": "model",
+    "payload": {
+      "type": "text",
+      "text": "沒問題！要支援 YouTube 影片，我們需要調整資料結構並在詳情視窗（Modal）中加入影片播放器。\n\n### 更新規格：\n\n1.  **擴充型別 (`types.ts`)**：在 `GalleryItem` 中新增 `youtubeId` 欄位。\n2.  **更新資料 (`constants.ts`)**：為 `u2` (融聲共鳴) 加上 YouTube 影片 ID（例如 `dQw4w9WgXcQ`，你可以之後換成自己的影片 ID）。\n3.  **更新組件 (`Gallery.tsx`)**：\n    *   在詳情視窗中，如果偵測到有 `youtubeId`，就優先顯示 **YouTube 嵌入式播放器**。\n    *   維持影片區域與照片一致的 **黑框圓角** 視覺風格。\n    *   使用 `aspect-video` 確保播放器比例正確（16:9）。\n\n以下是修改後的代碼：\n\n",
+      "cMarkNode": {}
+    },
+    "createdTimestamp": {
+      "seconds": 1771419137,
+      "nanos": 2000000
+    },
+    "doneTimestamp": {
+      "seconds": 1771419137,
+      "nanos": 325000000
+    }
+  },
+  {
+    "id": 57,
+    "author": "model",
+    "payload": {
+      "type": "generationTable",
+      "entries": [
+        {
+          "path": "types.ts",
+          "generationType": 1,
+          "isDone": true,
+          "description": "在 GalleryItem 介面中新增可選的 youtubeId 屬性。",
+          "diffs": [
+            {
+              "target": "",
+              "replacement": "\nexport interface ExperienceItem {\n  id: string;\n  year: string;\n  title: string;\n  company?: string;\n  description: string;\n}\n\nexport interface GalleryItem {\n  id: string;\n  url: string;\n  title: string;\n  category: string;\n  description?: string; \n  year?: string;      \n  format?: string;    \n  additionalImages?: string[];\n  youtubeId?: string; // 新增：用於嵌入 YouTube 影片\n}\n\nexport interface NavigationItem {\n  id: string;\n  label: string;\n}\n\nexport enum SectionId {\n  HERO = 'hero',\n  ABOUT = 'about',\n  GALLERY_1 = 'gallery-1',\n  GALLERY_2 = 'gallery-2',\n  CV = 'cv',\n  CONTACT = 'contact',\n}\n"
+            }
+          ]
+        },
+        {
+          "path": "constants.ts",
+          "generationType": 1,
+          "isDone": true,
+          "description": "為 u2 作品添加 youtubeId 範例。",
+          "diffs": [
+            {
+              "target": "",
+              "replacement": "\nimport { ExperienceItem, GalleryItem, SectionId } from './types';\n\n/**\n * ==========================================\n * 1. 品牌與基礎資訊 (Identity & Logo)\n * ==========================================\n */\nexport const ARTIST_NAME = \"RAYRAY PENG\"; \nexport const APP_NAME = \"Rayray Peng\"; \nexport const APP_TITLE = \"Rayray Peng Portfolio\";\n\n/**\n * ==========================================\n * 2. 首頁文案 (Hero Section Content)\n * ==========================================\n */\nexport const HERO_CONTENT = {\n  badge: \"2026 PORTFOLIO\",\n  location: \"TAIPEI / WORLDWIDE\",\n  mainTitleTop: \"VISUAL\",\n  mainTitleBottom: \"CREATOR\",\n  descriptionTitle: \"RAYRAY PENG\",\n  descriptionBody: `影像創作者｜跨域視覺實踐\\nVisual Creator | Interdisciplinary Practice\\n\\n以攝影為核心，延伸至空間、敘事與感知系統的探索。\\nCentered on photography, extending into spatial and perceptual systems.` \n};\n\n/**\n * ==========================================\n * 3. 關於我文案 (About Section Content)\n * ==========================================\n */\nexport const ABOUT_CONTENT = {\n  badge: \"// ABOUT_ME\",\n  mainQuote: \"I don’t only create images.\",\n  subQuote: \"I build ideas into projects.\",\n  paragraphEn: \"Through interdisciplinary exploration, I expand my perspective in tech-art practices, contributing from concept development to execution.With both aesthetic sensitivity and hands-on ability, I bridge vision and production within collaborative teams.\",\n  paragraphZh: \"透過跨領域的學習與觀察，我拓展科技藝術的視野，從概念發想到實際執行，參與專案的生成過程。同時具備美感與實作能力，使我能在團隊中有效轉譯想法，推動創意落地。\",\n  stats: [\n    { label: \"Freelance Photographer\", value: \"03\", suffix: \"+\" },\n    { label: \"Years Work Experience\", value: \"02\", suffix: \"+\" }\n  ],\n  establishedYear: \"EST. 2016\"\n};\n\n/**\n * ==========================================\n * 4. Urban 作品集設定 (Gallery Urban)\n * ==========================================\n */\nexport const URBAN_SECTION_CONFIG = {\n  title: \"Projects & Experiments\",\n  subtitle: \"Series_001\",\n  themeColor: \"#E97040\" \n};\n\nexport const GALLERY_URBAN_DATA: GalleryItem[] = [\n  { \n    id: 'u1', \n    url: 'https://image2url.com/r2/default/images/1771412282990-01e4298d-e717-4a09-a9eb-a7400e2c862a.jpeg', \n    title: '聲體共鳴 Resonant Bodies', \n    category: 'Project',\n    year: '2025',\n    format: 'Mixed Media / Interactive Art',\n    description: `作品源自對於人群與社交的焦慮感。\n期望透過自製樂器的方式，與世界進行深度對話，探索聲音與肉體之間的共振邊界。`, \n    additionalImages: [\n      'https://image2url.com/r2/default/images/1771412361503-df4f93e4-9aea-4248-a2d7-28b906b223c3.jpeg',\n      'https://image2url.com/r2/default/images/1771412527549-66bc0e66-49ea-4c8a-97c8-822e7b76ce30.jpeg',\n      'https://image2url.com/r2/default/images/1771412448124-71315565-28fe-403b-a0c3-71df0ce12bf9.jpeg'\n    ]\n  },\n  { \n    id: 'u2', \n    url: 'https://images.unsplash.com/photo-1444723121867-7a241cacace9?auto=format&fit=crop&q=80', \n    title: '融聲共鳴 Free conversation', \n    category: 'Project',\n    year: '2023',\n    format: 'Mixed Media / Interactive Art',\n    youtubeId: 'dQw4w9WgXcQ', // 這裡是 YouTube 影片 ID\n    description: `⾮語⾔溝通的詩篇——⾝體、聲⾳與影像的共鳴 \n\n我的創作靈感多來自對「溝通恐懼症」的觀察，探索語言之外的連結可能。2023年，我在成功大學科技藝術研究所發表作品《融聲共鳴》，運用Kinect與Processing生成即時聲音，研究肢體語言如何作為語言的替代形式，並透過參與者體驗與回饋，思考沉浸式藝術中的情感表達。`, \n    additionalImages: [\n      'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&q=80'\n    ]\n  },\n  { \n    id: 'u3', \n    url: 'https://images.unsplash.com/photo-1493238792040-e7141f4f7814?auto=format&fit=crop&q=80', \n    title: 'Ghost Traffic', \n    category: 'Street',\n    year: '2022',\n    format: 'Digital / Long Exposure',\n    description: \"快門下的時間流動。車輛化為光流，象徵著現代人在城市中快速移動卻不留痕跡的生存狀態。\", \n    additionalImages: [\n      'https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&q=80'\n    ]\n  }\n];\n\n/**\n * ==========================================\n * 5. Portrait 作品集設定\n * ==========================================\n */\nexport const PORTRAIT_SECTION_CONFIG = {\n  title: \"PORTRAIT\",\n  subtitle: \"Series_002\",\n  themeColor: \"#A9BD70\" \n};\n\nexport const GALLERY_PORTRAIT_DATA: GalleryItem[] = [\n  { \n    id: 'p1', \n    url: 'https://picsum.photos/800/1200?random=5', \n    title: 'The Gaze', \n    category: 'Studio', \n    year: '2024',\n    format: 'Medium Format Digital',\n    description: \"肖像攝影的核心在於靈魂的對視。透過特寫捕捉被攝者最真實的情感流露。\" \n  },\n  { \n    id: 'p2', \n    url: 'https://picsum.photos/800/1200?random=6', \n    title: 'Chiaroscuro', \n    category: 'Light', \n    year: '2023',\n    format: 'Artificial Lighting',\n    description: \"古典光影的現代演繹。利用強烈明暗對比營造出戲劇性的空間感。\" \n  },\n];\n\n/**\n * ==========================================\n * 6. 導覽列設定 (Navigation)\n * ==========================================\n */\nexport const SECTIONS = [\n  { id: SectionId.HERO, label: 'HOME' },\n  { id: SectionId.ABOUT, label: 'ABOUT' },\n  { id: SectionId.GALLERY_1, label: 'PROJECTS' },\n  { id: SectionId.GALLERY_2, label: 'PORTRAIT' },\n  { id: SectionId.CV, label: 'RESUME' },\n  { id: SectionId.CONTACT, label: 'CONTACT' },\n];\n\nexport const THEME_COLORS = {\n  primary: \"#E97040\",\n  secondary: \"#A9BD70\",\n  background: \"#FFFFFF\", \n  text: \"#050505\"\n};\n\nexport const EXPERIENCE_DATA: ExperienceItem[] = [\n  {\n    id: '1',\n    year: '2023 - Present',\n    title: 'Senior Freelance Photographer',\n    company: 'Self-Employed / 自由接案',\n    description: 'Specializing in commercial portraits and brand visual storytelling.',\n  },\n  {\n    id: '2',\n    year: '2020 - 2023',\n    title: 'Visual Director',\n    company: 'LightYear Studio / 工作室',\n    description: 'Led a 5-person video team for large-scale ad projects.',\n  },\n  {\n    id: '3',\n    year: '2018 - 2020',\n    title: 'Photojournalist',\n    company: 'Urban Life Magazine / 城市生活雜誌',\n    description: 'Covered urban culture and interviews.',\n  },\n  {\n    id: '4',\n    year: '2016',\n    title: 'BFA in Visual Communication',\n    company: 'National Taiwan University of Arts / 台灣藝術大學',\n    description: 'Major in Photography and Motion Graphics.',\n  },\n];\n\nexport const CONTACT_INFO = {\n  email: \"hello@rayraypeng.studio\",\n  instagram: \"@rayray.vision\",\n  location: \"Taipei, Taiwan\",\n  phone: \"+886 912 345 678\"\n};\n"
+            }
+          ]
+        },
+        {
+          "path": "components/Gallery.tsx",
+          "generationType": 1,
+          "isDone": true,
+          "description": "在詳情視窗中判斷是否有 youtubeId，若有則顯示嵌入式 YouTube 播放器。",
+          "diffs": [
+            {
+              "target": "",
+              "replacement": "\nimport React, { useRef, useState, useEffect } from 'react';\nimport { GalleryItem } from '../types';\nimport { ArrowRight, X, Maximize2 } from 'lucide-react';\n\ninterface GalleryProps {\n  title: string;\n  items: GalleryItem[];\n  themeColor?: string;\n}\n\nexport const Gallery: React.FC<GalleryProps> = ({ title, items, themeColor = \"#CCFF00\" }) => {\n  const scrollContainerRef = useRef<HTMLDivElement>(null);\n  const [selectedItem, setSelectedItem] = useState<GalleryItem | null>(null);\n  const [activeScrollIndex, setActiveScrollIndex] = useState(0);\n\n  const handleScroll = () => {\n    if (scrollContainerRef.current) {\n      const scrollLeft = scrollContainerRef.current.scrollLeft;\n      const approximateItemWidth = window.innerWidth * 0.85; \n      const index = Math.round(scrollLeft / approximateItemWidth);\n      const clampedIndex = Math.max(0, Math.min(index, items.length - 1));\n      \n      if (clampedIndex !== activeScrollIndex) {\n        setActiveScrollIndex(clampedIndex);\n      }\n    }\n  };\n\n  useEffect(() => {\n    const container = scrollContainerRef.current;\n    if (container) {\n      container.addEventListener('scroll', handleScroll);\n      return () => container.removeEventListener('scroll', handleScroll);\n    }\n  }, [activeScrollIndex]);\n\n  const scrollRight = () => {\n    if (scrollContainerRef.current) {\n      scrollContainerRef.current.scrollBy({ left: 400, behavior: 'smooth' });\n    }\n  };\n\n  return (\n    <div className=\"h-full w-full bg-white flex flex-col justify-start relative border-t border-black pt-28 md:pt-36 overflow-hidden\">\n      \n      {/* 網格背景 */}\n      <div className=\"absolute inset-0 opacity-10 pointer-events-none\" \n           style={{ backgroundImage: 'linear-gradient(#000 1px, transparent 1px), linear-gradient(90deg, #000 1px, transparent 1px)', backgroundSize: '40px 40px' }}>\n      </div>\n\n      <div className=\"px-8 md:px-24 mb-2 flex justify-between items-end relative z-10 shrink-0\">\n        <div>\n          <h2 className=\"text-5xl md:text-[6.5vw] font-bold text-black tracking-tighter uppercase leading-[0.8]\">\n            {title}\n          </h2>\n        </div>\n        <button \n          onClick={scrollRight}\n          className=\"hidden lg:flex items-center gap-3 font-mono text-xs font-bold text-black hover:text-white hover:bg-black transition-all border-2 border-black px-8 py-4 rounded-full mb-1\"\n        >\n          SCROLL_VIEW <ArrowRight size={16} />\n        </button>\n      </div>\n\n      <div \n        ref={scrollContainerRef}\n        className=\"w-full overflow-x-auto overflow-y-visible snap-x snap-mandatory flex items-start px-8 md:px-24 gap-4 md:gap-8 no-scrollbar relative z-10 py-12 md:py-20\"\n      >\n        {items.map((item, index) => (\n          <div \n            key={item.id} \n            onClick={() => setSelectedItem(item)}\n            className=\"snap-center shrink-0 w-[85vw] md:w-[480px] h-[40vh] md:h-[45vh] group relative cursor-pointer p-6\" \n          >\n            {/* 作品卡片容器 */}\n            <div \n              className=\"w-full h-full overflow-hidden bg-gray-100 border-2 border-black rounded-2xl shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] group-hover:shadow-[14px_14px_0px_0px_rgba(0,0,0,0.08)] group-hover:translate-x-[-8px] group-hover:translate-y-[-8px] transition-all duration-500 relative isolate transform-gpu will-change-transform\"\n              style={{ \n                WebkitMaskImage: '-webkit-radial-gradient(white, black)',\n                backfaceVisibility: 'hidden',\n                WebkitBackfaceVisibility: 'hidden'\n              }}\n            >\n               <img \n                src={item.url} \n                alt={item.title} \n                className=\"w-full h-full object-cover filter grayscale group-hover:grayscale-0 transition-all duration-700 group-hover:scale-110 rounded-2xl\"\n              />\n              \n              {/* 懸停遮罩 */}\n              <div className=\"absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-black/5 backdrop-blur-[1.5px] rounded-2xl z-10\">\n                 <div className=\"bg-white border-2 border-black p-4 rounded-full transform scale-0 group-hover:scale-100 transition-transform duration-500 shadow-xl\">\n                    <Maximize2 size={24} className=\"text-black\" />\n                 </div>\n              </div>\n\n              {/* 作品序號 */}\n              <div className=\"absolute bottom-4 right-6 pointer-events-none overflow-hidden h-24 flex items-end z-20 transform-gpu\">\n                 <span \n                   className=\"font-mono text-[90px] font-black text-transparent leading-none opacity-0 group-hover:opacity-60 translate-y-full group-hover:translate-y-0 transition-all duration-700 ease-out antialiased\"\n                   style={{ \n                     WebkitTextStroke: '1px black',\n                     textShadow: '0 0 1px rgba(255,255,255,0.3)'\n                   }}\n                 >\n                   0{index + 1}\n                 </span>\n              </div>\n            </div>\n            \n            {/* 外部標籤內容 */}\n            <div className=\"absolute top-10 left-10 flex justify-between items-start z-30 pointer-events-none\">\n               <span className=\"font-mono text-[10px] text-black font-bold bg-white border border-black px-2.5 py-1 rounded-full shadow-sm\">{item.category}</span>\n            </div>\n\n            <div className=\"absolute bottom-12 left-10 bg-white border border-black p-4 rounded-xl opacity-0 group-hover:opacity-100 transition-all duration-500 translate-y-4 group-hover:translate-y-0 pointer-events-none shadow-xl z-30\">\n               <h3 className=\"text-lg font-medium text-black uppercase tracking-tight\">{item.title}</h3>\n            </div>\n          </div>\n        ))}\n        <div className=\"shrink-0 w-32 md:w-64\" />\n      </div>\n\n      <div className=\"flex md:hidden justify-center items-center gap-3 pb-8 h-8 shrink-0\">\n        {items.map((_, index) => (\n          <div \n            key={index}\n            className={`transition-all duration-300 rounded-full border border-black ${\n              activeScrollIndex === index ? 'w-3 h-3 bg-black' : 'w-2 h-2 bg-transparent opacity-40'\n            }`}\n          />\n        ))}\n      </div>\n\n      {selectedItem && (\n        <div className=\"fixed inset-0 z-[100] bg-white/95 backdrop-blur-xl flex flex-col animate-in fade-in zoom-in duration-300\">\n           {/* Modal Header */}\n           <div className=\"flex justify-between items-start px-6 md:px-12 pt-36 md:pt-56 pb-8 border-b border-black/10 shrink-0\">\n              <div className=\"flex flex-col\">\n                <span className=\"font-mono text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-1\">Project Series</span>\n                <h2 className=\"text-3xl md:text-6xl font-medium text-black uppercase leading-none tracking-tighter\">{selectedItem.title}</h2>\n              </div>\n              <button \n                onClick={() => setSelectedItem(null)}\n                className=\"group flex items-center gap-4 mt-2\"\n              >\n                <span className=\"font-mono font-bold text-xs hidden md:block opacity-40 group-hover:opacity-100 transition-opacity\">CLOSE_VIEW</span>\n                <div className=\"bg-black text-white p-3 md:p-4 rounded-full group-hover:scale-110 transition-transform\">\n                  <X className=\"w-5 h-5 md:w-6 md:h-6\" />\n                </div>\n              </button>\n           </div>\n\n           {/* Modal Content */}\n           <div className=\"flex-1 overflow-y-auto p-6 md:p-12 scrollable-content\">\n              <div className=\"max-w-7xl mx-auto\">\n                 {/* Main Content Area - Video or Image */}\n                 <div className=\"w-full mb-12 rounded-3xl overflow-hidden border-2 border-black shadow-2xl bg-black aspect-video relative\">\n                   {selectedItem.youtubeId ? (\n                     <iframe\n                        src={`https://www.youtube.com/embed/${selectedItem.youtubeId}?rel=0&autoplay=0`}\n                        title={selectedItem.title}\n                        allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture\"\n                        allowFullScreen\n                        className=\"absolute inset-0 w-full h-full\"\n                     ></iframe>\n                   ) : (\n                     <img src={selectedItem.url} alt={selectedItem.title} className=\"w-full h-full object-cover\" />\n                   )}\n                 </div>\n                 \n                 {/* Grid Section */}\n                 <div className=\"grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 pb-20\">\n                    {/* INFO BOX */}\n                    <div className=\"p-8 bg-gray-50 rounded-3xl border border-black/5\">\n                       <h3 className=\"font-mono font-bold text-lg mb-6 border-b border-black/10 pb-4\">INFO</h3>\n                       <p className=\"text-gray-900 font-medium mb-8 leading-relaxed text-lg whitespace-pre-wrap\">\n                         {selectedItem.description || `Exploration of ${selectedItem.category.toLowerCase()} aesthetics.`}\n                       </p>\n                       <ul className=\"font-mono text-[10px] space-y-3 text-black font-bold uppercase\">\n                         <li className=\"flex justify-between border-b border-black/5 pb-2\">\n                           <span>CATEGORY</span> \n                           <span>{selectedItem.category}</span>\n                         </li>\n                         {selectedItem.year && (\n                           <li className=\"flex justify-between border-b border-black/5 pb-2\">\n                             <span>YEAR</span> \n                             <span>{selectedItem.year}</span>\n                           </li>\n                         )}\n                         {selectedItem.format && (\n                           <li className=\"flex justify-between border-b border-black/5 pb-2\">\n                             <span>FORMAT</span> \n                             <span>{selectedItem.format}</span>\n                           </li>\n                         )}\n                       </ul>\n                    </div>\n                    \n                    {/* Additional Images - 4:3 Ratio */}\n                    {selectedItem.additionalImages?.map((imgUrl, i) => (\n                      <div key={i} className=\"w-full aspect-[4/3] rounded-2xl overflow-hidden border border-black/10 hover:shadow-2xl transition-all duration-500\">\n                         <img src={imgUrl} alt={`Detail ${i}`} className=\"w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700\" />\n                      </div>\n                    ))}\n                 </div>\n              </div>\n           </div>\n        </div>\n      )}\n    </div>\n  );\n};\n"
+            }
+          ]
+        }
+      ]
+    },
+    "createdTimestamp": {
+      "seconds": 1771419138,
+      "nanos": 590000000
+    },
+    "doneTimestamp": {
+      "seconds": 1771419139,
+      "nanos": 821000000
+    }
+  },
+  {
+    "id": 59,
+    "author": "user",
+    "payload": {
+      "type": "text",
+      "text": "我希望u2一點開view就是首圖 然後會是info 然後才是youtube影片",
+      "files": [],
+      "fileUploads": [],
+      "cssBlocks": [],
+      "cMarkNode": {}
+    },
+    "createdTimestamp": {
+      "seconds": 1771419689,
+      "nanos": 806000000
+    }
+  },
+  {
+    "id": 60,
+    "author": "model",
+    "payload": {
+      "type": "thinking",
+      "text": "**Prioritizing Content Order**\n\nI'm currently focused on reordering the gallery item detail view. The main priority is ensuring items with YouTube videos, specifically \"u2\" for now, display the cover image first, followed by the info section, and finally, the embedded YouTube video. I'm exploring the best approach to implement this content order.\n\n\n**Refining Modal Content Order**\n\nI've been further refining the modal content structure based on user feedback. My current thinking is to use a layout with a full-width Main Image at the top, followed by the Info Section, then the YouTube Video (if it exists and is appropriately displayed), and finally the Additional Images in a grid format at the bottom. This feels like the most logical flow.\n\n\n**Restructuring Visual Layout**\n\nI'm now completely restructuring the gallery item display, considering a vertical flow that prioritizes a full-width main image at the top. This refactor implements the `Gallery.tsx` to have the image at the top followed by the info. The YouTube embed will be incorporated later.\n\n\n**Revising Display Structure**\n\nI'm now revising the gallery display structure once again, with the aim of aligning it with a case study presentation. My thinking now is to make the full-width elements, image, info, and video, more prominent and professional. Specifically, I'm refactoring the modal to have a full-width image, followed by a full-width info section, then the full-width YouTube video, and finally, a grid of additional images at the bottom. The info section's styling will also be important.\n\n\n",
+      "cMarkNode": {}
+    },
+    "createdTimestamp": {
+      "seconds": 1771419689,
+      "nanos": 806000000
+    },
+    "doneTimestamp": {
+      "seconds": 1771419698,
+      "nanos": 970000000
+    }
+  },
+  {
+    "id": 61,
+    "author": "model",
+    "payload": {
+      "type": "text",
+      "text": "沒問題！我們調整一下 `Gallery.tsx` 中詳情視窗（Modal）的佈局順序。\n\n### 更新規格：\n1.  **結構重組**：將詳情視窗內的內容由上而下重新排序為：\n    *   **首圖 (Main Image)**：佔據頂部視覺中心。\n    *   **專案資訊 (Info Section)**：緊接著首圖，顯示文字描述與作品細節。\n    *   **YouTube 影片 (Video Section)**：如果該作品有影片，則顯示在文字資訊下方。\n    *   **細節圖片 (Additional Images)**：最後才是其他的細節照片網格。\n2.  **視覺優化**：資訊區塊改為更有條理的佈局，確保長文字描述在「首圖」與「影片」之間能起到很好的視覺緩衝與導讀作用。\n\n以下是修改後的 XML 代碼：\n\n",
+      "cMarkNode": {}
+    },
+    "createdTimestamp": {
+      "seconds": 1771419698,
+      "nanos": 970000000
+    },
+    "doneTimestamp": {
+      "seconds": 1771419699,
+      "nanos": 135000000
+    }
+  },
+  {
+    "id": 62,
+    "author": "model",
+    "payload": {
+      "type": "generationTable",
+      "entries": [
+        {
+          "path": "components/Gallery.tsx",
+          "generationType": 1,
+          "isDone": true,
+          "description": "重新排列詳情視窗內的組件順序：首圖 -> 資訊 -> 影片 -> 細節圖，並優化資訊區塊的佈局。",
+          "diffs": [
+            {
+              "target": "",
+              "replacement": "\nimport React, { useRef, useState, useEffect } from 'react';\nimport { GalleryItem } from '../types';\nimport { ArrowRight, X, Maximize2 } from 'lucide-react';\n\ninterface GalleryProps {\n  title: string;\n  items: GalleryItem[];\n  themeColor?: string;\n}\n\nexport const Gallery: React.FC<GalleryProps> = ({ title, items, themeColor = \"#CCFF00\" }) => {\n  const scrollContainerRef = useRef<HTMLDivElement>(null);\n  const [selectedItem, setSelectedItem] = useState<GalleryItem | null>(null);\n  const [activeScrollIndex, setActiveScrollIndex] = useState(0);\n\n  const handleScroll = () => {\n    if (scrollContainerRef.current) {\n      const scrollLeft = scrollContainerRef.current.scrollLeft;\n      const approximateItemWidth = window.innerWidth * 0.85; \n      const index = Math.round(scrollLeft / approximateItemWidth);\n      const clampedIndex = Math.max(0, Math.min(index, items.length - 1));\n      \n      if (clampedIndex !== activeScrollIndex) {\n        setActiveScrollIndex(clampedIndex);\n      }\n    }\n  };\n\n  useEffect(() => {\n    const container = scrollContainerRef.current;\n    if (container) {\n      container.addEventListener('scroll', handleScroll);\n      return () => container.removeEventListener('scroll', handleScroll);\n    }\n  }, [activeScrollIndex]);\n\n  const scrollRight = () => {\n    if (scrollContainerRef.current) {\n      scrollContainerRef.current.scrollBy({ left: 400, behavior: 'smooth' });\n    }\n  };\n\n  return (\n    <div className=\"h-full w-full bg-white flex flex-col justify-start relative border-t border-black pt-28 md:pt-36 overflow-hidden\">\n      \n      {/* 網格背景 */}\n      <div className=\"absolute inset-0 opacity-10 pointer-events-none\" \n           style={{ backgroundImage: 'linear-gradient(#000 1px, transparent 1px), linear-gradient(90deg, #000 1px, transparent 1px)', backgroundSize: '40px 40px' }}>\n      </div>\n\n      <div className=\"px-8 md:px-24 mb-2 flex justify-between items-end relative z-10 shrink-0\">\n        <div>\n          <h2 className=\"text-5xl md:text-[6.5vw] font-bold text-black tracking-tighter uppercase leading-[0.8]\">\n            {title}\n          </h2>\n        </div>\n        <button \n          onClick={scrollRight}\n          className=\"hidden lg:flex items-center gap-3 font-mono text-xs font-bold text-black hover:text-white hover:bg-black transition-all border-2 border-black px-8 py-4 rounded-full mb-1\"\n        >\n          SCROLL_VIEW <ArrowRight size={16} />\n        </button>\n      </div>\n\n      <div \n        ref={scrollContainerRef}\n        className=\"w-full overflow-x-auto overflow-y-visible snap-x snap-mandatory flex items-start px-8 md:px-24 gap-4 md:gap-8 no-scrollbar relative z-10 py-12 md:py-20\"\n      >\n        {items.map((item, index) => (\n          <div \n            key={item.id} \n            onClick={() => setSelectedItem(item)}\n            className=\"snap-center shrink-0 w-[85vw] md:w-[480px] h-[40vh] md:h-[45vh] group relative cursor-pointer p-6\" \n          >\n            {/* 作品卡片容器 */}\n            <div \n              className=\"w-full h-full overflow-hidden bg-gray-100 border-2 border-black rounded-2xl shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] group-hover:shadow-[14px_14px_0px_0px_rgba(0,0,0,0.08)] group-hover:translate-x-[-8px] group-hover:translate-y-[-8px] transition-all duration-500 relative isolate transform-gpu will-change-transform\"\n              style={{ \n                WebkitMaskImage: '-webkit-radial-gradient(white, black)',\n                backfaceVisibility: 'hidden',\n                WebkitBackfaceVisibility: 'hidden'\n              }}\n            >\n               <img \n                src={item.url} \n                alt={item.title} \n                className=\"w-full h-full object-cover filter grayscale group-hover:grayscale-0 transition-all duration-700 group-hover:scale-110 rounded-2xl\"\n              />\n              \n              {/* 懸停遮罩 */}\n              <div className=\"absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-black/5 backdrop-blur-[1.5px] rounded-2xl z-10\">\n                 <div className=\"bg-white border-2 border-black p-4 rounded-full transform scale-0 group-hover:scale-100 transition-transform duration-500 shadow-xl\">\n                    <Maximize2 size={24} className=\"text-black\" />\n                 </div>\n              </div>\n\n              {/* 作品序號 */}\n              <div className=\"absolute bottom-4 right-6 pointer-events-none overflow-hidden h-24 flex items-end z-20 transform-gpu\">\n                 <span \n                   className=\"font-mono text-[90px] font-black text-transparent leading-none opacity-0 group-hover:opacity-60 translate-y-full group-hover:translate-y-0 transition-all duration-700 ease-out antialiased\"\n                   style={{ \n                     WebkitTextStroke: '1px black',\n                     textShadow: '0 0 1px rgba(255,255,255,0.3)'\n                   }}\n                 >\n                   0{index + 1}\n                 </span>\n              </div>\n            </div>\n            \n            {/* 外部標籤內容 */}\n            <div className=\"absolute top-10 left-10 flex justify-between items-start z-30 pointer-events-none\">\n               <span className=\"font-mono text-[10px] text-black font-bold bg-white border border-black px-2.5 py-1 rounded-full shadow-sm\">{item.category}</span>\n            </div>\n\n            <div className=\"absolute bottom-12 left-10 bg-white border border-black p-4 rounded-xl opacity-0 group-hover:opacity-100 transition-all duration-500 translate-y-4 group-hover:translate-y-0 pointer-events-none shadow-xl z-30\">\n               <h3 className=\"text-lg font-medium text-black uppercase tracking-tight\">{item.title}</h3>\n            </div>\n          </div>\n        ))}\n        <div className=\"shrink-0 w-32 md:w-64\" />\n      </div>\n\n      <div className=\"flex md:hidden justify-center items-center gap-3 pb-8 h-8 shrink-0\">\n        {items.map((_, index) => (\n          <div \n            key={index}\n            className={`transition-all duration-300 rounded-full border border-black ${\n              activeScrollIndex === index ? 'w-3 h-3 bg-black' : 'w-2 h-2 bg-transparent opacity-40'\n            }`}\n          />\n        ))}\n      </div>\n\n      {selectedItem && (\n        <div className=\"fixed inset-0 z-[100] bg-white/95 backdrop-blur-xl flex flex-col animate-in fade-in zoom-in duration-300\">\n           {/* Modal Header */}\n           <div className=\"flex justify-between items-start px-6 md:px-12 pt-36 md:pt-56 pb-8 border-b border-black/10 shrink-0\">\n              <div className=\"flex flex-col\">\n                <span className=\"font-mono text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-1\">Project Series</span>\n                <h2 className=\"text-3xl md:text-6xl font-medium text-black uppercase leading-none tracking-tighter\">{selectedItem.title}</h2>\n              </div>\n              <button \n                onClick={() => setSelectedItem(null)}\n                className=\"group flex items-center gap-4 mt-2\"\n              >\n                <span className=\"font-mono font-bold text-xs hidden md:block opacity-40 group-hover:opacity-100 transition-opacity\">CLOSE_VIEW</span>\n                <div className=\"bg-black text-white p-3 md:p-4 rounded-full group-hover:scale-110 transition-transform\">\n                  <X className=\"w-5 h-5 md:w-6 md:h-6\" />\n                </div>\n              </button>\n           </div>\n\n           {/* Modal Content */}\n           <div className=\"flex-1 overflow-y-auto p-6 md:p-12 scrollable-content\">\n              <div className=\"max-w-7xl mx-auto\">\n                 \n                 {/* 1. 首圖 (Main Image) */}\n                 <div className=\"w-full h-[45vh] md:h-[75vh] mb-12 rounded-3xl overflow-hidden border-2 border-black shadow-2xl bg-gray-100\">\n                    <img src={selectedItem.url} alt={selectedItem.title} className=\"w-full h-full object-cover\" />\n                 </div>\n                 \n                 {/* 2. 專案資訊 (Info Section) */}\n                 <div className=\"mb-16 grid grid-cols-1 lg:grid-cols-3 gap-12 p-10 bg-gray-50 rounded-3xl border border-black/5\">\n                    <div className=\"lg:col-span-2\">\n                       <h3 className=\"font-mono font-bold text-sm mb-4 text-gray-400 uppercase tracking-[0.2em]\">Abstract</h3>\n                       <p className=\"text-gray-900 font-medium leading-relaxed text-xl md:text-2xl whitespace-pre-wrap\">\n                         {selectedItem.description || `An exploration of ${selectedItem.category.toLowerCase()} through visual storytelling.`}\n                       </p>\n                    </div>\n                    <div className=\"flex flex-col justify-end\">\n                       <ul className=\"font-mono text-[11px] space-y-4 text-black font-bold uppercase border-t border-black/10 pt-6\">\n                         <li className=\"flex justify-between border-b border-black/5 pb-2\">\n                           <span className=\"opacity-40\">CATEGORY</span> \n                           <span>{selectedItem.category}</span>\n                         </li>\n                         {selectedItem.year && (\n                           <li className=\"flex justify-between border-b border-black/5 pb-2\">\n                             <span className=\"opacity-40\">YEAR</span> \n                             <span>{selectedItem.year}</span>\n                           </li>\n                         )}\n                         {selectedItem.format && (\n                           <li className=\"flex justify-between border-b border-black/5 pb-2\">\n                             <span className=\"opacity-40\">FORMAT</span> \n                             <span>{selectedItem.format}</span>\n                           </li>\n                         )}\n                       </ul>\n                    </div>\n                 </div>\n\n                 {/* 3. YouTube 影片 (Video Section) - 如果有 youtubeId 則顯示 */}\n                 {selectedItem.youtubeId && (\n                   <div className=\"w-full mb-16 rounded-3xl overflow-hidden border-2 border-black shadow-2xl bg-black aspect-video relative group/video\">\n                     <iframe\n                        src={`https://www.youtube.com/embed/${selectedItem.youtubeId}?rel=0&autoplay=0`}\n                        title={selectedItem.title}\n                        allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture\"\n                        allowFullScreen\n                        className=\"absolute inset-0 w-full h-full\"\n                     ></iframe>\n                   </div>\n                 )}\n                 \n                 {/* 4. 細節圖片 (Additional Images) */}\n                 {selectedItem.additionalImages && selectedItem.additionalImages.length > 0 && (\n                   <div className=\"mb-20\">\n                     <div className=\"flex items-center gap-4 mb-8\">\n                       <h3 className=\"font-mono font-bold text-sm text-gray-400 uppercase tracking-[0.2em]\">Detail Captures</h3>\n                       <div className=\"h-px flex-1 bg-black/5\"></div>\n                     </div>\n                     <div className=\"grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8\">\n                        {selectedItem.additionalImages.map((imgUrl, i) => (\n                          <div key={i} className=\"w-full aspect-[4/3] rounded-2xl overflow-hidden border border-black/10 hover:shadow-xl transition-all duration-500 bg-gray-50\">\n                             <img src={imgUrl} alt={`Detail ${i}`} className=\"w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700 hover:scale-105\" />\n                          </div>\n                        ))}\n                     </div>\n                   </div>\n                 )}\n\n              </div>\n           </div>\n        </div>\n      )}\n    </div>\n  );\n};\n"
+            }
+          ]
+        }
+      ]
+    },
+    "createdTimestamp": {
+      "seconds": 1771419700,
+      "nanos": 499000000
+    },
+    "doneTimestamp": {
+      "seconds": 1771419716,
+      "nanos": 411000000
+    }
+  },
+  {
+    "id": 64,
+    "author": "user",
+    "payload": {
+      "type": "text",
+      "text": "我有兩個yt影片！！",
+      "files": [],
+      "fileUploads": [],
+      "cssBlocks": [],
+      "codeSelection": {
+        "path": "/constants.ts",
+        "startLineNumber": 80,
+        "endLineNumber": 81,
+        "text": "    youtubeId2: 'CUimgUFzxJY',\n"
+      },
+      "cMarkNode": {}
+    },
+    "createdTimestamp": {
+      "seconds": 1771420048,
+      "nanos": 650000000
+    }
+  },
+  {
+    "id": 65,
+    "author": "model",
+    "payload": {
+      "type": "thinking",
+      "text": "**Expanding YouTube Functionality**\n\nI'm working on enabling multiple YouTube video displays for the \"u2\" project in the portfolio. The current GalleryItem and component structure needs modification, as they now only support a single `youtubeId`. I've added `youtubeId2` to `constants.ts` for the \"u2\" project, so the data is available; the next step is updating the components to accept an array of YouTube IDs.\n\n\n**Refining YouTube Implementation**\n\nI'm now revising my approach to handle multiple YouTube videos. My plan is to update `types.ts` to include an optional `youtubeIds: string[]` field, which seems the most flexible option. The user has two YouTube videos for \"u2,\" and the display order should be: main image, info, then the videos, which I'll implement in `Gallery.tsx`. This component update will loop through the videos for modal rendering. Also, I'll consolidate the `youtubeId` and `youtubeId2` fields in `constants.ts` to accommodate the array, streamlining the data structure.\n\n\n**Finalizing YouTube Integration**\n\nI've decided to proceed with the `youtubeIds: string[]` approach in `types.ts`, and I'll clean up `constants.ts` by removing the individual `youtubeId` fields in favor of an array for \"u2.\" I will ensure backward compatibility and a smooth transition. I will then adjust `Gallery.tsx` to handle the array and respect the display order (image, info, then videos), with the details section afterward. This should make the component much more flexible.\n\n\n",
+      "cMarkNode": {}
+    },
+    "createdTimestamp": {
+      "seconds": 1771420048,
+      "nanos": 650000000
+    },
+    "doneTimestamp": {
+      "seconds": 1771420056,
+      "nanos": 347000000
+    }
+  },
+  {
+    "id": 66,
+    "author": "model",
+    "payload": {
+      "type": "generationTable",
+      "entries": [
+        {
+          "path": "types.ts",
+          "generationType": 1,
+          "isDone": true,
+          "description": "將單一 youtubeId 改為 youtubeIds 陣列，以支援多個影片。",
+          "diffs": [
+            {
+              "target": "",
+              "replacement": "\nexport interface ExperienceItem {\n  id: string;\n  year: string;\n  title: string;\n  company?: string;\n  description: string;\n}\n\nexport interface GalleryItem {\n  id: string;\n  url: string;\n  title: string;\n  category: string;\n  description?: string; \n  year?: string;      \n  format?: string;    \n  additionalImages?: string[];\n  youtubeIds?: string[]; // 修改：使用陣列支援多個影片\n}\n\nexport interface NavigationItem {\n  id: string;\n  label: string;\n}\n\nexport enum SectionId {\n  HERO = 'hero',\n  ABOUT = 'about',\n  GALLERY_1 = 'gallery-1',\n  GALLERY_2 = 'gallery-2',\n  CV = 'cv',\n  CONTACT = 'contact',\n}\n"
+            }
+          ]
+        },
+        {
+          "path": "constants.ts",
+          "generationType": 1,
+          "isDone": true,
+          "description": "更新 u2 作品資料，將多個影片 ID 整合進 youtubeIds 陣列中。",
+          "diffs": [
+            {
+              "target": "",
+              "replacement": "\nimport { ExperienceItem, GalleryItem, SectionId } from './types';\n\n/**\n * ==========================================\n * 1. 品牌與基礎資訊 (Identity & Logo)\n * ==========================================\n */\nexport const ARTIST_NAME = \"RAYRAY PENG\"; \nexport const APP_NAME = \"Rayray Peng\"; \nexport const APP_TITLE = \"Rayray Peng Portfolio\";\n\n/**\n * ==========================================\n * 2. 首頁文案 (Hero Section Content)\n * ==========================================\n */\nexport const HERO_CONTENT = {\n  badge: \"2026 PORTFOLIO\",\n  location: \"TAIPEI / WORLDWIDE\",\n  mainTitleTop: \"VISUAL\",\n  mainTitleBottom: \"CREATOR\",\n  descriptionTitle: \"RAYRAY PENG\",\n  descriptionBody: `影像創作者｜跨域視覺實踐\\nVisual Creator | Interdisciplinary Practice\\n\\n以攝影為核心，延伸至空間、敘事與感知系統的探索。\\nCentered on photography, extending into spatial and perceptual systems.` \n};\n\n/**\n * ==========================================\n * 3. 關於我文案 (About Section Content)\n * ==========================================\n */\nexport const ABOUT_CONTENT = {\n  badge: \"// ABOUT_ME\",\n  mainQuote: \"I don’t only create images.\",\n  subQuote: \"I build ideas into projects.\",\n  paragraphEn: \"Through interdisciplinary exploration, I expand my perspective in tech-art practices, contributing from concept development to execution.With both aesthetic sensitivity and hands-on ability, I bridge vision and production within collaborative teams.\",\n  paragraphZh: \"透過跨領域的學習與觀察，我拓展科技藝術的視野，從概念發想到實際執行，參與專案的生成過程。同時具備美感與實作能力，使我能在團隊中有效轉譯想法，推動創意落地。\",\n  stats: [\n    { label: \"Freelance Photographer\", value: \"03\", suffix: \"+\" },\n    { label: \"Years Work Experience\", value: \"02\", suffix: \"+\" }\n  ],\n  establishedYear: \"EST. 2016\"\n};\n\n/**\n * ==========================================\n * 4. Urban 作品集設定 (Gallery Urban)\n * ==========================================\n */\nexport const URBAN_SECTION_CONFIG = {\n  title: \"Projects & Experiments\",\n  subtitle: \"Series_001\",\n  themeColor: \"#E97040\" \n};\n\nexport const GALLERY_URBAN_DATA: GalleryItem[] = [\n  { \n    id: 'u1', \n    url: 'https://image2url.com/r2/default/images/1771412282990-01e4298d-e717-4a09-a9eb-a7400e2c862a.jpeg', \n    title: '聲體共鳴 Resonant Bodies', \n    category: 'Project',\n    year: '2025',\n    format: 'Mixed Media / Interactive Art',\n    description: `作品源自對於人群與社交的焦慮感。\n期望透過自製樂器的方式，與世界進行深度對話，探索聲音與肉體之間的共振邊界。`, \n    additionalImages: [\n      'https://image2url.com/r2/default/images/1771412361503-df4f93e4-9aea-4248-a2d7-28b906b223c3.jpeg',\n      'https://image2url.com/r2/default/images/1771412527549-66bc0e66-49ea-4c8a-97c8-822e7b76ce30.jpeg',\n      'https://image2url.com/r2/default/images/1771412448124-71315565-28fe-403b-a0c3-71df0ce12bf9.jpeg'\n    ]\n  },\n  { \n    id: 'u2', \n    url: 'https://image2url.com/r2/default/images/1771419416364-920adaff-9e3f-4fee-aaab-ec23efe3f43d.blob', \n    title: '融聲共鳴 Free conversation', \n    category: 'Project',\n    year: '2023',\n    format: 'Mixed Media / Interactive Art',\n    youtubeIds: ['s5gj0QAT_wE', 'CUimgUFzxJY'], \n    description: `⾮語⾔溝通的詩篇——⾝體、聲⾳與影像的共鳴 \n\n我的創作靈感多來自對「溝通恐懼症」的觀察，探索語言之外的連結可能。2023年，我在成功大學科技藝術研究所發表作品《融聲共鳴》，運用Kinect與Processing生成即時聲音，研究肢體語言如何作為語言的替代形式，並透過參與者體驗與回饋，思考沉浸式藝術中的情感表達。`, \n    additionalImages: [\n      'https://image2url.com/r2/default/images/1771419918964-3c312f64-19db-477c-a591-6ab7c1ea7434.png',\n      'https://image2url.com/r2/default/images/1771419964808-518fc74f-5773-4185-a8ed-c9b6ad78b688.png'\n    ]\n  },\n  { \n    id: 'u3', \n    url: 'https://images.unsplash.com/photo-1493238792040-e7141f4f7814?auto=format&fit=crop&q=80', \n    title: 'Ghost Traffic', \n    category: 'Street',\n    year: '2022',\n    format: 'Digital / Long Exposure',\n    description: \"快門下的時間流動。車輛化為光流，象徵著現代人在城市中快速移動卻不留痕跡的生存狀態。\", \n    additionalImages: [\n      'https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&q=80'\n    ]\n  }\n];\n\n/**\n * ==========================================\n * 5. Portrait 作品集設定\n * ==========================================\n */\nexport const PORTRAIT_SECTION_CONFIG = {\n  title: \"PORTRAIT\",\n  subtitle: \"Series_002\",\n  themeColor: \"#A9BD70\" \n};\n\nexport const GALLERY_PORTRAIT_DATA: GalleryItem[] = [\n  { \n    id: 'p1', \n    url: 'https://picsum.photos/800/1200?random=5', \n    title: 'The Gaze', \n    category: 'Studio', \n    year: '2024',\n    format: 'Medium Format Digital',\n    description: \"肖像攝影的核心在於靈魂的對視。透過特寫捕捉被攝者最真實的情感流露。\" \n  },\n  { \n    id: 'p2', \n    url: 'https://picsum.photos/800/1200?random=6', \n    title: 'Chiaroscuro', \n    category: 'Light', \n    year: '2023',\n    format: 'Artificial Lighting',\n    description: \"古典光影的現代演繹。利用強烈明暗對比營造出戲劇性的空間感。\" \n  },\n];\n\n/**\n * ==========================================\n * 6. 導覽列設定 (Navigation)\n * ==========================================\n */\nexport const SECTIONS = [\n  { id: SectionId.HERO, label: 'HOME' },\n  { id: SectionId.ABOUT, label: 'ABOUT' },\n  { id: SectionId.GALLERY_1, label: 'PROJECTS' },\n  { id: SectionId.GALLERY_2, label: 'PORTRAIT' },\n  { id: SectionId.CV, label: 'RESUME' },\n  { id: SectionId.CONTACT, label: 'CONTACT' },\n];\n\nexport const THEME_COLORS = {\n  primary: \"#E97040\",\n  secondary: \"#A9BD70\",\n  background: \"#FFFFFF\", \n  text: \"#050505\"\n};\n\nexport const EXPERIENCE_DATA: ExperienceItem[] = [\n  {\n    id: '1',\n    year: '2023 - Present',\n    title: 'Senior Freelance Photographer',\n    company: 'Self-Employed / 自由接案',\n    description: 'Specializing in commercial portraits and brand visual storytelling.',\n  },\n  {\n    id: '2',\n    year: '2020 - 2023',\n    title: 'Visual Director',\n    company: 'LightYear Studio / 工作室',\n    description: 'Led a 5-person video team for large-scale ad projects.',\n  },\n  {\n    id: '3',\n    year: '2018 - 2020',\n    title: 'Photojournalist',\n    company: 'Urban Life Magazine / 城市生活雜誌',\n    description: 'Covered urban culture and interviews.',\n  },\n  {\n    id: '4',\n    year: '2016',\n    title: 'BFA in Visual Communication',\n    company: 'National Taiwan University of Arts / 台灣藝術大學',\n    description: 'Major in Photography and Motion Graphics.',\n  },\n];\n\nexport const CONTACT_INFO = {\n  email: \"hello@rayraypeng.studio\",\n  instagram: \"@rayray.vision\",\n  location: \"Taipei, Taiwan\",\n  phone: \"+886 912 345 678\"\n};\n"
+            }
+          ]
+        },
+        {
+          "path": "components/Gallery.tsx",
+          "generationType": 1,
+          "isDone": true,
+          "description": "修改詳情視窗，依序顯示：首圖 -> 資訊 -> 多個 YouTube 影片 -> 細節圖。",
+          "diffs": [
+            {
+              "target": "",
+              "replacement": "\nimport React, { useRef, useState, useEffect } from 'react';\nimport { GalleryItem } from '../types';\nimport { ArrowRight, X, Maximize2 } from 'lucide-react';\n\ninterface GalleryProps {\n  title: string;\n  items: GalleryItem[];\n  themeColor?: string;\n}\n\nexport const Gallery: React.FC<GalleryProps> = ({ title, items, themeColor = \"#CCFF00\" }) => {\n  const scrollContainerRef = useRef<HTMLDivElement>(null);\n  const [selectedItem, setSelectedItem] = useState<GalleryItem | null>(null);\n  const [activeScrollIndex, setActiveScrollIndex] = useState(0);\n\n  const handleScroll = () => {\n    if (scrollContainerRef.current) {\n      const scrollLeft = scrollContainerRef.current.scrollLeft;\n      const approximateItemWidth = window.innerWidth * 0.85; \n      const index = Math.round(scrollLeft / approximateItemWidth);\n      const clampedIndex = Math.max(0, Math.min(index, items.length - 1));\n      \n      if (clampedIndex !== activeScrollIndex) {\n        setActiveScrollIndex(clampedIndex);\n      }\n    }\n  };\n\n  useEffect(() => {\n    const container = scrollContainerRef.current;\n    if (container) {\n      container.addEventListener('scroll', handleScroll);\n      return () => container.removeEventListener('scroll', handleScroll);\n    }\n  }, [activeScrollIndex]);\n\n  const scrollRight = () => {\n    if (scrollContainerRef.current) {\n      scrollContainerRef.current.scrollBy({ left: 400, behavior: 'smooth' });\n    }\n  };\n\n  return (\n    <div className=\"h-full w-full bg-white flex flex-col justify-start relative border-t border-black pt-28 md:pt-36 overflow-hidden\">\n      \n      {/* 網格背景 */}\n      <div className=\"absolute inset-0 opacity-10 pointer-events-none\" \n           style={{ backgroundImage: 'linear-gradient(#000 1px, transparent 1px), linear-gradient(90deg, #000 1px, transparent 1px)', backgroundSize: '40px 40px' }}>\n      </div>\n\n      <div className=\"px-8 md:px-24 mb-2 flex justify-between items-end relative z-10 shrink-0\">\n        <div>\n          <h2 className=\"text-5xl md:text-[6.5vw] font-bold text-black tracking-tighter uppercase leading-[0.8]\">\n            {title}\n          </h2>\n        </div>\n        <button \n          onClick={scrollRight}\n          className=\"hidden lg:flex items-center gap-3 font-mono text-xs font-bold text-black hover:text-white hover:bg-black transition-all border-2 border-black px-8 py-4 rounded-full mb-1\"\n        >\n          SCROLL_VIEW <ArrowRight size={16} />\n        </button>\n      </div>\n\n      <div \n        ref={scrollContainerRef}\n        className=\"w-full overflow-x-auto overflow-y-visible snap-x snap-mandatory flex items-start px-8 md:px-24 gap-4 md:gap-8 no-scrollbar relative z-10 py-12 md:py-20\"\n      >\n        {items.map((item, index) => (\n          <div \n            key={item.id} \n            onClick={() => setSelectedItem(item)}\n            className=\"snap-center shrink-0 w-[85vw] md:w-[480px] h-[40vh] md:h-[45vh] group relative cursor-pointer p-6\" \n          >\n            {/* 作品卡片容器 */}\n            <div \n              className=\"w-full h-full overflow-hidden bg-gray-100 border-2 border-black rounded-2xl shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] group-hover:shadow-[14px_14px_0px_0px_rgba(0,0,0,0.08)] group-hover:translate-x-[-8px] group-hover:translate-y-[-8px] transition-all duration-500 relative isolate transform-gpu will-change-transform\"\n              style={{ \n                WebkitMaskImage: '-webkit-radial-gradient(white, black)',\n                backfaceVisibility: 'hidden',\n                WebkitBackfaceVisibility: 'hidden'\n              }}\n            >\n               <img \n                src={item.url} \n                alt={item.title} \n                className=\"w-full h-full object-cover filter grayscale group-hover:grayscale-0 transition-all duration-700 group-hover:scale-110 rounded-2xl\"\n              />\n              \n              {/* 懸停遮罩 */}\n              <div className=\"absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-black/5 backdrop-blur-[1.5px] rounded-2xl z-10\">\n                 <div className=\"bg-white border-2 border-black p-4 rounded-full transform scale-0 group-hover:scale-100 transition-transform duration-500 shadow-xl\">\n                    <Maximize2 size={24} className=\"text-black\" />\n                 </div>\n              </div>\n\n              {/* 作品序號 */}\n              <div className=\"absolute bottom-4 right-6 pointer-events-none overflow-hidden h-24 flex items-end z-20 transform-gpu\">\n                 <span \n                   className=\"font-mono text-[90px] font-black text-transparent leading-none opacity-0 group-hover:opacity-60 translate-y-full group-hover:translate-y-0 transition-all duration-700 ease-out antialiased\"\n                   style={{ \n                     WebkitTextStroke: '1px black',\n                     textShadow: '0 0 1px rgba(255,255,255,0.3)'\n                   }}\n                 >\n                   0{index + 1}\n                 </span>\n              </div>\n            </div>\n            \n            {/* 外部標籤內容 */}\n            <div className=\"absolute top-10 left-10 flex justify-between items-start z-30 pointer-events-none\">\n               <span className=\"font-mono text-[10px] text-black font-bold bg-white border border-black px-2.5 py-1 rounded-full shadow-sm\">{item.category}</span>\n            </div>\n\n            <div className=\"absolute bottom-12 left-10 bg-white border border-black p-4 rounded-xl opacity-0 group-hover:opacity-100 transition-all duration-500 translate-y-4 group-hover:translate-y-0 pointer-events-none shadow-xl z-30\">\n               <h3 className=\"text-lg font-medium text-black uppercase tracking-tight\">{item.title}</h3>\n            </div>\n          </div>\n        ))}\n        <div className=\"shrink-0 w-32 md:w-64\" />\n      </div>\n\n      <div className=\"flex md:hidden justify-center items-center gap-3 pb-8 h-8 shrink-0\">\n        {items.map((_, index) => (\n          <div \n            key={index}\n            className={`transition-all duration-300 rounded-full border border-black ${\n              activeScrollIndex === index ? 'w-3 h-3 bg-black' : 'w-2 h-2 bg-transparent opacity-40'\n            }`}\n          />\n        ))}\n      </div>\n\n      {selectedItem && (\n        <div className=\"fixed inset-0 z-[100] bg-white/95 backdrop-blur-xl flex flex-col animate-in fade-in zoom-in duration-300\">\n           {/* Modal Header */}\n           <div className=\"flex justify-between items-start px-6 md:px-12 pt-36 md:pt-56 pb-8 border-b border-black/10 shrink-0\">\n              <div className=\"flex flex-col\">\n                <span className=\"font-mono text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-1\">Project Series</span>\n                <h2 className=\"text-3xl md:text-6xl font-medium text-black uppercase leading-none tracking-tighter\">{selectedItem.title}</h2>\n              </div>\n              <button \n                onClick={() => setSelectedItem(null)}\n                className=\"group flex items-center gap-4 mt-2\"\n              >\n                <span className=\"font-mono font-bold text-xs hidden md:block opacity-40 group-hover:opacity-100 transition-opacity\">CLOSE_VIEW</span>\n                <div className=\"bg-black text-white p-3 md:p-4 rounded-full group-hover:scale-110 transition-transform\">\n                  <X className=\"w-5 h-5 md:w-6 md:h-6\" />\n                </div>\n              </button>\n           </div>\n\n           {/* Modal Content */}\n           <div className=\"flex-1 overflow-y-auto p-6 md:p-12 scrollable-content\">\n              <div className=\"max-w-7xl mx-auto\">\n                 \n                 {/* 1. 首圖 (Main Image) */}\n                 <div className=\"w-full h-[45vh] md:h-[75vh] mb-12 rounded-3xl overflow-hidden border-2 border-black shadow-2xl bg-gray-100\">\n                    <img src={selectedItem.url} alt={selectedItem.title} className=\"w-full h-full object-cover\" />\n                 </div>\n                 \n                 {/* 2. 專案資訊 (Info Section) */}\n                 <div className=\"mb-16 grid grid-cols-1 lg:grid-cols-3 gap-12 p-10 bg-gray-50 rounded-3xl border border-black/5\">\n                    <div className=\"lg:col-span-2\">\n                       <h3 className=\"font-mono font-bold text-sm mb-4 text-gray-400 uppercase tracking-[0.2em]\">Abstract</h3>\n                       <p className=\"text-gray-900 font-medium leading-relaxed text-xl md:text-2xl whitespace-pre-wrap\">\n                         {selectedItem.description || `An exploration of ${selectedItem.category.toLowerCase()} through visual storytelling.`}\n                       </p>\n                    </div>\n                    <div className=\"flex flex-col justify-end\">\n                       <ul className=\"font-mono text-[11px] space-y-4 text-black font-bold uppercase border-t border-black/10 pt-6\">\n                         <li className=\"flex justify-between border-b border-black/5 pb-2\">\n                           <span className=\"opacity-40\">CATEGORY</span> \n                           <span>{selectedItem.category}</span>\n                         </li>\n                         {selectedItem.year && (\n                           <li className=\"flex justify-between border-b border-black/5 pb-2\">\n                             <span className=\"opacity-40\">YEAR</span> \n                             <span>{selectedItem.year}</span>\n                           </li>\n                         )}\n                         {selectedItem.format && (\n                           <li className=\"flex justify-between border-b border-black/5 pb-2\">\n                             <span className=\"opacity-40\">FORMAT</span> \n                             <span>{selectedItem.format}</span>\n                           </li>\n                         )}\n                       </ul>\n                    </div>\n                 </div>\n\n                 {/* 3. YouTube 影片 (Video Section) - 迭代顯示所有 youtubeIds */}\n                 {selectedItem.youtubeIds && selectedItem.youtubeIds.length > 0 && (\n                   <div className=\"space-y-12 mb-16\">\n                     {selectedItem.youtubeIds.map((vidId, idx) => (\n                       <div key={vidId} className=\"w-full rounded-3xl overflow-hidden border-2 border-black shadow-2xl bg-black aspect-video relative group/video\">\n                         <iframe\n                            src={`https://www.youtube.com/embed/${vidId}?rel=0&autoplay=0`}\n                            title={`${selectedItem.title} video ${idx + 1}`}\n                            allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture\"\n                            allowFullScreen\n                            className=\"absolute inset-0 w-full h-full\"\n                         ></iframe>\n                       </div>\n                     ))}\n                   </div>\n                 )}\n                 \n                 {/* 4. 細節圖片 (Additional Images) */}\n                 {selectedItem.additionalImages && selectedItem.additionalImages.length > 0 && (\n                   <div className=\"mb-20\">\n                     <div className=\"flex items-center gap-4 mb-8\">\n                       <h3 className=\"font-mono font-bold text-sm text-gray-400 uppercase tracking-[0.2em]\">Detail Captures</h3>\n                       <div className=\"h-px flex-1 bg-black/5\"></div>\n                     </div>\n                     <div className=\"grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8\">\n                        {selectedItem.additionalImages.map((imgUrl, i) => (\n                          <div key={i} className=\"w-full aspect-[4/3] rounded-2xl overflow-hidden border border-black/10 hover:shadow-xl transition-all duration-500 bg-gray-50\">\n                             <img src={imgUrl} alt={`Detail ${i}`} className=\"w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700 hover:scale-105\" />\n                          </div>\n                        ))}\n                     </div>\n                   </div>\n                 )}\n\n              </div>\n           </div>\n        </div>\n      )}\n    </div>\n  );\n};\n"
+            }
+          ]
+        }
+      ]
+    },
+    "createdTimestamp": {
+      "seconds": 1771420056,
+      "nanos": 347000000
+    },
+    "doneTimestamp": {
+      "seconds": 1771420057,
+      "nanos": 669000000
+    }
+  }
+]

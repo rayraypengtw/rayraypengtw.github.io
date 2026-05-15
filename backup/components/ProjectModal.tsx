@@ -1,0 +1,394 @@
+
+import React from 'react';
+import { motion, AnimatePresence } from 'motion/react';
+import { X } from 'lucide-react';
+import { GalleryItem } from '../types';
+import { AudioPlayer } from './AudioPlayer';
+
+interface ProjectModalProps {
+  item: GalleryItem | null;
+  onClose: () => void;
+}
+
+export const ProjectModal: React.FC<ProjectModalProps> = ({ item, onClose }) => {
+  return (
+    <AnimatePresence>
+      {item && (
+        <motion.div 
+          layoutId={`project-container-${item.id}`}
+          className="fixed inset-0 z-[100] bg-white flex flex-col overflow-y-auto no-scrollbar scrollable-content"
+        >
+          {/* Close Button */}
+          <button 
+            onClick={onClose}
+            className="fixed top-8 right-8 z-[110] p-4 rounded-full border border-zinc-200 text-zinc-900 hover:bg-zinc-900 hover:text-white transition-all"
+          >
+            <X size={24} />
+          </button>
+
+          <div className="w-full">
+            {/* Hero Section */}
+            <div className="relative w-full h-[70vh] overflow-hidden">
+              <motion.div 
+                layoutId={`project-image-${item.id}`}
+                className="w-full h-full"
+              >
+                <img 
+                  src={item.url} 
+                  alt={item.title} 
+                  referrerPolicy="no-referrer"
+                  className="w-full h-full object-cover"
+                  onError={(e) => {
+                    (e.target as HTMLImageElement).src = `https://picsum.photos/seed/${item.id}/1920/1080`;
+                  }}
+                />
+              </motion.div>
+              
+              {/* Floating Info */}
+              <motion.div 
+                layoutId={`project-info-${item.id}`}
+                className="absolute bottom-12 left-12 md:left-24 z-20"
+              >
+                <div className="flex items-baseline gap-4 font-sans text-2xl md:text-4xl text-white font-bold drop-shadow-lg">
+                  <span>{item.title}</span>
+                  <span className="opacity-80 text-xl md:text-2xl">/ {item.category}</span>
+                  <span className="opacity-80 text-xl md:text-2xl">/ {item.year || '2025'}</span>
+                </div>
+              </motion.div>
+
+            </div>
+
+            {/* Cover Credit - Positioned exactly below photo on white background */}
+            {item.coverCredit && (
+              <div className="w-full px-8 md:px-24 flex justify-end bg-white">
+                <div className="pt-2 pb-2 z-20">
+                  <span className="font-mono text-[10px] text-zinc-400 tracking-[0.2em] uppercase">
+                    Photo by {item.coverCredit}
+                  </span>
+                </div>
+              </div>
+            )}
+
+            {/* Content Section */}
+            <div className="max-w-7xl mx-auto px-6 md:px-24 py-4 md:py-12">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 md:gap-24">
+                {/* Left Column: Description & Media */}
+                <div className="lg:col-span-8 space-y-24">
+                  <motion.div 
+                    initial={{ opacity: 0, y: 30 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.3 }}
+                    className="min-h-[200px] space-y-10"
+                  >
+                    {item.leadText && (
+                      <motion.h3 
+                        layout
+                        className="font-sans text-2xl md:text-5xl text-zinc-900 font-bold leading-[1.1] tracking-tight antialiased max-w-3xl"
+                        style={{ transform: 'translateZ(0)' }}
+                      >
+                        {item.leadText}
+                      </motion.h3>
+                    )}
+                    
+                    {item.description && (
+                      <motion.div 
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        transition={{ delay: 0.5 }}
+                        className="font-sans text-lg md:text-xl text-zinc-600 leading-relaxed whitespace-pre-line max-w-2xl"
+                      >
+                        {item.description}
+                      </motion.div>
+                    )}
+
+                    {item.descriptionEn && (
+                      <motion.div 
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        transition={{ delay: 0.6 }}
+                        className="font-sans text-sm md:text-base text-zinc-400 leading-relaxed whitespace-pre-line max-w-2xl italic"
+                      >
+                        {item.descriptionEn}
+                      </motion.div>
+                    )}
+                  </motion.div>
+
+
+                  {/* Publication Images Block */}
+                  {item.publicationImages && item.publicationImages.length > 0 && (
+                    <div className="space-y-12">
+                      <h4 className="font-mono text-xs uppercase tracking-[0.3em] text-zinc-400">發表照片</h4>
+                      <div className="space-y-8">
+                        {item.publicationImages.map((img, idx) => (
+                          <motion.div 
+                            key={idx}
+                            initial={{ opacity: 0, y: 40 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true }}
+                            className="w-full overflow-hidden shadow-xl aspect-[4/3]"
+                          >
+                            <img 
+                              src={img} 
+                              alt={`Publication ${idx}`} 
+                              referrerPolicy="no-referrer" 
+                              className="w-full h-full object-cover" 
+                              onError={(e) => {
+                                (e.target as HTMLImageElement).src = `https://picsum.photos/seed/pub-${idx}/1200/900`;
+                              }}
+                            />
+                          </motion.div>
+                        ))}
+                        {item.publicationCaption && (
+                          <p className="font-mono text-[10px] text-zinc-400 text-right italic">
+                            {item.publicationCaption}
+                          </p>
+                        )}
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Software Screenshots Block */}
+                  {item.softwareScreenshots && item.softwareScreenshots.length > 0 && (
+                    <div className="space-y-12">
+                      <h4 className="font-mono text-xs uppercase tracking-[0.3em] text-zinc-400">軟體截圖</h4>
+                      <div className="space-y-8">
+                        {item.softwareScreenshots.map((img, idx) => (
+                          <motion.div 
+                            key={idx}
+                            initial={{ opacity: 0, y: 40 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true }}
+                            className="w-full overflow-hidden shadow-xl aspect-[4/3]"
+                          >
+                            <img 
+                              src={img} 
+                              alt={`Software ${idx}`} 
+                              referrerPolicy="no-referrer" 
+                              className="w-full h-full object-cover" 
+                              onError={(e) => {
+                                (e.target as HTMLImageElement).src = `https://picsum.photos/seed/soft-${idx}/1200/900`;
+                              }}
+                            />
+                          </motion.div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {/* YouTube Videos */}
+                  {item.youtubeIds && item.youtubeIds.length > 0 && (
+                    <div className="space-y-12">
+                      <h4 className="font-mono text-xs uppercase tracking-[0.3em] text-zinc-400">Video Documentation</h4>
+                      {item.youtubeIds.map((id) => (
+                        <div key={id} className="aspect-video w-full shadow-lg">
+                          <iframe
+                            src={`https://www.youtube.com/embed/${id}`}
+                            title="YouTube video player"
+                            frameBorder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            allowFullScreen
+                            className="w-full h-full"
+                          />
+                        </div>
+                      ))}
+                    </div>
+                  )}
+
+                  {/* Workflow Steps */}
+                  {item.workflowSteps && item.workflowSteps.length > 0 && (
+                    <div className="space-y-48 mt-32">
+                      {item.workflowSteps.map((step, index) => (
+                        <div key={step.id} className="relative">
+                          {/* Step Header */}
+                          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mb-12">
+                            <div className="lg:col-span-1">
+                              <span 
+                                className="font-display text-8xl opacity-10 leading-none select-none" 
+                                style={{ color: step.color || '#000' }}
+                              >
+                                {step.number.padStart(2, '0')}
+                              </span>
+                            </div>
+                            <div className="lg:col-span-11 pt-4">
+                              <div className="flex flex-col md:flex-row md:items-end gap-4 mb-6">
+                                <h4 className="font-sans font-bold text-3xl md:text-4xl text-zinc-900 tracking-tight">
+                                  {step.title}
+                                </h4>
+                                <span className="font-mono text-xs uppercase tracking-[0.3em] text-zinc-400 pb-1">
+                                  {step.subtitle}
+                                </span>
+                              </div>
+                              <p className="font-sans text-lg text-zinc-600 max-w-3xl leading-relaxed whitespace-pre-line">
+                                {step.description}
+                              </p>
+                            </div>
+                          </div>
+
+                          {/* Step Images - Dynamic Grid */}
+                          <div className={`grid gap-4 ${
+                            step.images.length === 1 ? 'grid-cols-1' : 
+                            step.images.length === 2 ? 'grid-cols-1 md:grid-cols-2' :
+                            step.images.length === 3 ? 'grid-cols-1 md:grid-cols-2' :
+                            'grid-cols-1 md:grid-cols-2 lg:grid-cols-2'
+                          }`}>
+                            {step.images.map((img, i) => (
+                              <motion.div 
+                                key={i}
+                                initial={{ opacity: 0, y: 20 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                viewport={{ once: true }}
+                                transition={{ delay: i * 0.1 }}
+                                className={`group relative overflow-hidden bg-zinc-50 aspect-[4/3] ${
+                                  i === 0 && step.images.length > 2 ? 'md:col-span-2' : ''
+                                }`}
+                              >
+                                <img 
+                                  src={img} 
+                                  alt={`${step.title} ${i}`} 
+                                  referrerPolicy="no-referrer" 
+                                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                                  onError={(e) => {
+                                    // Fallback for broken images
+                                    (e.target as HTMLImageElement).src = `https://picsum.photos/seed/${step.id}-${i}/1200/800?blur=2`;
+                                  }}
+                                />
+                                <div className="absolute inset-0 bg-black/0 group-hover:bg-black/5 transition-colors duration-500" />
+                              </motion.div>
+                            ))}
+                          </div>
+                          
+                          {/* Connector Line (except for last item) */}
+                          {index !== item.workflowSteps.length - 1 && (
+                            <div className="absolute -bottom-24 left-1/2 w-px h-12 bg-zinc-100 hidden lg:block" />
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                  )}
+
+                  {/* Process Images */}
+                  {item.processImageUrl && (
+                    <div className="mt-24 w-full shadow-lg">
+                      <img src={item.processImageUrl} alt="Process" referrerPolicy="no-referrer" className="w-full h-auto" />
+                    </div>
+                  )}
+                  {item.processImages && item.processImages.length > 0 && (
+                    <div className="space-y-12 mt-24">
+                      {item.processImages.map((img, idx) => (
+                        <div key={idx} className="w-full shadow-lg">
+                          <img src={img} alt={`Process ${idx}`} referrerPolicy="no-referrer" className="w-full h-auto" />
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+
+                {/* Right Column: Metadata & Tools */}
+                <div className="lg:col-span-4">
+                  <div className="sticky top-32 space-y-16">
+                    {/* Audio Section */}
+                    {item.audioUrls && item.audioUrls.length > 0 && (
+                      <div className="space-y-6">
+                        <h4 className="font-mono text-xs uppercase tracking-[0.3em] text-zinc-400">Soundscapes</h4>
+                        {item.audioUrls.map((url, idx) => (
+                          <AudioPlayer key={idx} url={url} label={`Track 0${idx + 1}`} />
+                        ))}
+                      </div>
+                    )}
+
+                    {/* Meta Info */}
+                    <div className="space-y-12 border-t border-zinc-100 pt-12">
+                      <div className="grid grid-cols-1 gap-8">
+                        <div>
+                          <span className="font-mono text-[10px] uppercase tracking-widest text-zinc-400 block mb-2">Expertise</span>
+                          <span className="font-sans text-lg text-zinc-900 font-medium">{item.category}</span>
+                        </div>
+                        <div>
+                          <span className="font-mono text-[10px] uppercase tracking-widest text-zinc-400 block mb-2">Year</span>
+                          <span className="font-sans text-lg text-zinc-900 font-medium">{item.year || "2025"}</span>
+                        </div>
+                      </div>
+
+                      {item.developedWith && (
+                        <div>
+                          <span className="font-mono text-[10px] uppercase tracking-widest text-zinc-400 block mb-4">Tools & Tech</span>
+                          <div className="flex flex-wrap gap-2">
+                            {item.developedWith.split(',').map((tool, i) => (
+                              <span key={i} className="px-3 py-1 border border-zinc-200 font-mono text-[10px] text-zinc-600">
+                                {tool.trim()}
+                              </span>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Additional Images (Moved to bottom of content section, outside the main grid) */}
+              {item.additionalImages && item.additionalImages.length > 0 && (
+                <div className="mt-32 space-y-12">
+                  <h4 className="font-mono text-xs uppercase tracking-[0.3em] text-zinc-400">Additional Details</h4>
+                  <div className={`grid gap-6 ${
+                    item.aspectRatio 
+                      ? 'grid-cols-2 md:grid-cols-3 lg:grid-cols-4' 
+                      : (item.additionalImages.length === 1 ? 'grid-cols-1' :
+                         item.additionalImages.length === 2 ? 'grid-cols-1 md:grid-cols-2' :
+                         item.additionalImages.length === 3 ? 'grid-cols-1 md:grid-cols-2' :
+                         'grid-cols-1 md:grid-cols-2')
+                  }`}>
+                    {item.additionalImages.map((img, idx) => (
+                      <motion.div 
+                        key={idx}
+                        initial={{ opacity: 0, y: 40 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true }}
+                        className={`overflow-hidden shadow-xl ${
+                          item.aspectRatio 
+                            ? '' 
+                            : (idx === 0 && item.additionalImages.length > 2 ? 'md:col-span-2 aspect-[2048/804]' : 'aspect-[4/3]')
+                        }`}
+                        style={item.aspectRatio ? { aspectRatio: item.aspectRatio } : {}}
+                      >
+                        <img 
+                          src={img} 
+                          alt={`Detail ${idx}`} 
+                          referrerPolicy="no-referrer" 
+                          className="w-full h-full object-cover" 
+                          onError={(e) => {
+                            (e.target as HTMLImageElement).src = `https://picsum.photos/seed/detail-${idx}/1200/900`;
+                          }}
+                        />
+                      </motion.div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* Project Team Section */}
+              {item.projectTeam && (
+                <div className="mt-32 pt-16 border-t border-zinc-100">
+                  <h4 className="font-mono text-xs uppercase tracking-[0.3em] text-zinc-400 mb-8">製作團隊 Project Team</h4>
+                  <div className="font-sans text-base text-zinc-500 leading-relaxed whitespace-pre-line max-w-2xl">
+                    {item.projectTeam}
+                  </div>
+                </div>
+              )}
+            </div>
+            
+            {/* Footer / Back Button */}
+            <div className="w-full py-24 border-t border-zinc-100 flex justify-center">
+              <button 
+                onClick={onClose}
+                className="font-sans font-medium text-xl text-zinc-400 hover:text-zinc-900 transition-colors uppercase tracking-widest"
+              >
+                Back to Projects
+              </button>
+            </div>
+          </div>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+};
